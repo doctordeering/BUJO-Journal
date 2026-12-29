@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideas to Goals — Ink+Volt × Bullet Journal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        serif: ['"Newsreader"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    colors: {
+                        paper: {
+                            light: '#faf8f5',
+                            card: '#ffffff',
+                            border: '#e6e1d6',
+                            dark: '#1c1b1a',
+                            darkCard: '#242321',
+                            darkBorder: '#363430'
+                        },
+                        ink: {
+                            DEFAULT: '#2c353d',
+                            muted: '#666b70',
+                            volt: '#c85a32',     // Warm terracotta / volt accent
+                            voltHover: '#b14b26',
+                            slate: '#3b5266'     // Muted ink blue
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter & Newsreader (warm editorial feel) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <!-- Custom Tactile Journal Styles -->
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #faf8f5;
+            color: #2c353d;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        html.dark body {
+            background-color: #1c1b1a;
+            color: #edeae4;
+        }
+
+        /* Subtle BuJo Dot-Grid Background */
+        .dot-grid {
+            background-image: radial-gradient(#d5cfc2 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        html.dark .dot-grid {
+            background-image: radial-gradient(#383632 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+
+        /* Custom subtle scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(140, 134, 122, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(140, 134, 122, 0.6);
+        }
+
+        .bujo-strike {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        .bujo-migrated {
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="dot-grid min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-[#faf8f5]/90 dark:bg-[#1c1b1a]/90 backdrop-blur-md border-b border-paper-border dark:border-paper-darkBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <!-- App Title & Subtitle -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-ink-volt text-white flex items-center justify-center shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-serif font-semibold tracking-tight text-ink dark:text-[#f2efe9] leading-tight">Ideas to Goals</h1>
+                        <p class="text-[11px] font-medium text-ink-muted dark:text-[#a8a298]">Undated Ink+Volt × Bullet Journal</p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats & Controls -->
+                <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+                    <!-- Quick Signifier Legend / Stats -->
+                    <div class="flex items-center gap-3 text-xs bg-white/80 dark:bg-paper-darkCard/80 px-3 py-1.5 rounded-xl border border-paper-border dark:border-paper-darkBorder">
+                        <span class="flex items-center gap-1" title="Open Inbox entries">
+                            <span class="font-bold text-ink-slate dark:text-sky-300">•</span>
+                            <span id="statInboxCount" class="font-semibold">0</span>
+                        </span>
+                        <span class="h-3 w-px bg-paper-border dark:bg-paper-darkBorder"></span>
+                        <span class="flex items-center gap-1" title="Weekly Top 3 completed">
+                            <span class="text-ink-muted dark:text-[#a8a298]">Week</span>
+                            <span id="statWeeklyProgress" class="font-semibold text-ink-volt">0%</span>
+                        </span>
+                        <span class="h-3 w-px bg-paper-border dark:bg-paper-darkBorder"></span>
+                        <span class="flex items-center gap-1" title="Daily Focus completed">
+                            <span class="text-ink-muted dark:text-[#a8a298]">Today</span>
+                            <span id="statDailyProgress" class="font-semibold text-emerald-700 dark:text-emerald-400">0%</span>
+                        </span>
+                    </div>
+
+                    <!-- Dot-Grid Toggle -->
+                    <button id="dotGridToggle" title="Toggle Dot-Grid Paper" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-paper-darkCard hover:bg-stone-100 dark:hover:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] transition border border-paper-border dark:border-paper-darkBorder flex items-center gap-1.5">
+                        <span class="grid grid-cols-2 gap-0.5 w-2.5 h-2.5">
+                            <span class="w-1 h-1 rounded-full bg-current"></span>
+                            <span class="w-1 h-1 rounded-full bg-current"></span>
+                            <span class="w-1 h-1 rounded-full bg-current"></span>
+                            <span class="w-1 h-1 rounded-full bg-current"></span>
+                        </span>
+                        <span class="hidden md:inline">Dots</span>
+                    </button>
+
+                    <!-- Archive Log Button -->
+                    <button id="headerArchiveBtn" title="View Completed Archive Log" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-paper-darkCard hover:bg-stone-100 dark:hover:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] transition border border-paper-border dark:border-paper-darkBorder flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                        </svg>
+                        <span class="hidden sm:inline">Archive</span>
+                        <span id="statArchiveCount" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-ink-slate dark:text-sky-300">0</span>
+                    </button>
+
+                    <!-- Backup & Clear Header Controls -->
+                    <div class="flex items-center gap-1.5">
+                        <button id="headerExportBtn" title="Export JSON Backup" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-paper-darkCard hover:bg-stone-100 dark:hover:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] transition border border-paper-border dark:border-paper-darkBorder flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+                            </svg>
+                            <span class="hidden sm:inline">Export</span>
+                        </button>
+                        <button id="headerImportBtn" title="Import JSON Backup" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-paper-darkCard hover:bg-stone-100 dark:hover:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] transition border border-paper-border dark:border-paper-darkBorder flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5m0 0L7 8m5-5v12" />
+                            </svg>
+                            <span class="hidden sm:inline">Import</span>
+                        </button>
+                        <button id="headerClearBtn" title="Clear All Data" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-paper-darkCard hover:bg-rose-50 dark:hover:bg-rose-900/20 text-ink-muted hover:text-rose-600 dark:text-[#c9c3b8] dark:hover:text-rose-400 transition border border-paper-border dark:border-paper-darkBorder hover:border-rose-200 dark:hover:border-rose-800 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            <span class="hidden sm:inline">Clear All</span>
+                        </button>
+                    </div>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" aria-label="Toggle Dark Mode" class="p-2 rounded-xl bg-white dark:bg-paper-darkCard hover:bg-stone-100 dark:hover:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] transition border border-paper-border dark:border-paper-darkBorder">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Journal Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+        <!-- 1. Compass / Big Picture Header (Undated Ink+Volt Banner) -->
+        <section class="bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm overflow-hidden">
+            <button id="toggleCompassBtn" class="w-full px-5 py-3 flex items-center justify-between text-left hover:bg-stone-50/70 dark:hover:bg-stone-800/40 transition">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-ink-volt text-sm">🧭</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298]">Undated Compass — Theme &amp; 30-Day Milestone</span>
+                </div>
+                <svg id="compassChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-ink-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div id="compassBody" class="px-5 pb-4 pt-1 border-t border-paper-border/60 dark:border-paper-darkBorder/60 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="compassTheme" class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298] mb-1">Current Theme / Focus</label>
+                    <input id="compassTheme" type="text" placeholder="e.g., Consistency over intensity" class="w-full font-serif text-base bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder rounded-xl px-3.5 py-2 text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30 focus:border-ink-volt transition">
+                </div>
+                <div>
+                    <label for="compassMilestone" class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298] mb-1">30-Day / Monthly Milestone (Undated)</label>
+                    <input id="compassMilestone" type="text" placeholder="e.g., Complete base-building phase &amp; organize workspace" class="w-full font-serif text-base bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder rounded-xl px-3.5 py-2 text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30 focus:border-ink-volt transition">
+                </div>
+            </div>
+        </section>
+
+        <!-- Three-Column Analog Journal Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- 2. Ideas / Brain Dump Inbox (Bullet Journal Rapid Logging) -->
+            <section class="lg:col-span-4 bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm flex flex-col max-h-[820px]">
+                <div class="p-4 sm:p-5 border-b border-paper-border dark:border-paper-darkBorder space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Rapid Log Inbox</h2>
+                            <p class="text-[11px] text-ink-muted dark:text-[#a8a298]">BuJo brain dump: capture first, sort later</p>
+                        </div>
+                        <span id="inboxBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8]">0</span>
+                    </div>
+
+                    <!-- Quick Signifier Picker + Input -->
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-1" id="captureSignifiers">
+                            <button type="button" data-sig="•" title="Task" class="sig-pick-btn active px-2.5 py-1 rounded-lg text-xs font-semibold border border-ink-slate bg-ink-slate text-white transition">• Task</button>
+                            <button type="button" data-sig="○" title="Event" class="sig-pick-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] text-ink-muted dark:text-[#c9c3b8] hover:border-ink-slate transition">○ Event</button>
+                            <button type="button" data-sig="–" title="Note / Thought" class="sig-pick-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] text-ink-muted dark:text-[#c9c3b8] hover:border-ink-slate transition">– Note</button>
+                            <button type="button" data-sig="★" title="Priority / Important" class="sig-pick-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] text-ink-volt hover:border-ink-volt transition">★ Star</button>
+                        </div>
+                        <div class="flex gap-2">
+                            <input id="rapidLogInput" type="text" placeholder="Rapid-log a thought, task, or event..." class="flex-1 rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-sm text-ink dark:text-[#f2efe9] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-ink-volt/30 focus:border-ink-volt">
+                            <button id="btnRapidLogAdd" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-ink-slate hover:bg-[#2f4252] text-white transition shadow-sm">Add</button>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px]">
+                            <label for="rapidLogDateInput" class="text-ink-muted dark:text-[#a8a298] whitespace-nowrap">Due / Event Date (optional):</label>
+                            <input id="rapidLogDateInput" type="date" class="flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2 py-1 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                        </div>
+                    </div>
+
+                    <!-- Quick Filter Bar by Signifier / Status -->
+                    <div class="flex items-center gap-1 overflow-x-auto pb-0.5 text-[11px]" id="inboxFilters">
+                        <button data-filter="all" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-ink-volt text-white transition">All</button>
+                        <button data-filter="•" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">• Tasks</button>
+                        <button data-filter="○" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">○ Events</button>
+                        <button data-filter="–" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">– Notes</button>
+                        <button data-filter="★" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">★ Priority</button>
+                        <button data-filter="open" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">Open</button>
+                        <button data-filter="scheduled" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">&lt; Future</button>
+                    </div>
+                </div>
+
+                <!-- Inbox List -->
+                <div id="inboxList" class="p-4 space-y-2.5 overflow-y-auto flex-1">
+                    <!-- Rendered via JS -->
+                </div>
+            </section>
+
+            <!-- 3. Weekly View (Ink+Volt Style) -->
+            <section class="lg:col-span-4 bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm flex flex-col max-h-[820px]">
+                <div class="p-4 sm:p-5 border-b border-paper-border dark:border-paper-darkBorder flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Weekly Priorities</h2>
+                        <p class="text-[11px] text-ink-muted dark:text-[#a8a298]">Ink+Volt undated weekly spread</p>
+                    </div>
+                    <button id="btnMigrateWeekly" title="Review and migrate unfinished weekly items" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder text-ink-slate dark:text-sky-300 hover:border-ink-volt hover:text-ink-volt transition">
+                        &gt; Migrate Unfinished
+                    </button>
+                </div>
+
+                <div class="p-4 space-y-5 overflow-y-auto flex-1">
+                    <!-- Weekly Intent / Reflection Prompt -->
+                    <div class="bg-[#faf8f5] dark:bg-[#1c1b1a] rounded-xl p-3 border border-paper-border/80 dark:border-paper-darkBorder/80">
+                        <label for="weeklyIntentInput" class="block text-[11px] font-semibold uppercase tracking-wider text-ink-volt mb-1">What will make this week a win?</label>
+                        <textarea id="weeklyIntentInput" rows="2" placeholder="Write a single clear intention for the week..." class="w-full bg-transparent text-sm font-serif italic text-ink dark:text-[#f2efe9] placeholder-stone-400 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <!-- Top 3 Weekly Priorities -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298]">Top 3 Priorities</h3>
+                            <button id="btnAddWeeklyQuick" class="text-xs font-semibold text-ink-volt hover:underline">+ Add</button>
+                        </div>
+                        <div id="weeklyList" class="space-y-3">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Weekly Habit / Momentum Strip (Undated M-T-W-T-F-S-S) -->
+                    <div class="pt-3 border-t border-paper-border dark:border-paper-darkBorder space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298]">Weekly Momentum / Habits</h3>
+                            <button id="btnAddHabit" class="text-xs font-medium text-ink-slate dark:text-sky-300 hover:underline">+ Habit</button>
+                        </div>
+                        <!-- Inline Add Habit Input (replaces blocked window.prompt) -->
+                        <div id="addHabitRow" class="hidden items-center gap-1.5 animate-fade-in">
+                            <input id="newHabitInput" type="text" placeholder="e.g., Walk 20 min, Read..." class="flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2.5 py-1.5 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                            <button id="btnConfirmAddHabit" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-ink-volt text-white hover:bg-ink-voltHover transition">Add</button>
+                            <button id="btnCancelAddHabit" type="button" class="px-2 py-1.5 rounded-lg text-xs text-ink-muted hover:bg-stone-100 dark:hover:bg-stone-800 transition">✕</button>
+                        </div>
+                        <div id="habitsContainer" class="space-y-2">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Daily Focus View (Combined BuJo + Ink+Volt) -->
+            <section class="lg:col-span-4 bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm flex flex-col max-h-[820px]">
+                <div class="p-4 sm:p-5 border-b border-paper-border dark:border-paper-darkBorder flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <!-- Daily Progress Ring -->
+                        <div class="relative w-11 h-11 flex-shrink-0">
+                            <svg class="w-11 h-11" viewBox="0 0 44 44">
+                                <circle class="text-stone-200 dark:text-stone-700" stroke-width="3.5" stroke="currentColor" fill="transparent" r="18" cx="22" cy="22"/>
+                                <circle id="dailyProgressRing" class="progress-ring__circle text-ink-volt" stroke-width="3.5" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" stroke="currentColor" fill="transparent" r="18" cx="22" cy="22"/>
+                            </svg>
+                            <span id="dailyRingPercent" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-ink dark:text-[#f2efe9]">0%</span>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Daily Focus</h2>
+                            <p id="dailyCountText" class="text-[11px] text-ink-muted dark:text-[#a8a298]">0 of 0 completed</p>
+                        </div>
+                    </div>
+                    <button id="btnMigrateDaily" title="End of Day review & migration" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder text-ink-slate dark:text-sky-300 hover:border-ink-volt hover:text-ink-volt transition">
+                        &gt; Migrate
+                    </button>
+                </div>
+
+                <div class="p-4 space-y-5 overflow-y-auto flex-1">
+                    <!-- Today's Top 3 (Non-negotiables) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-volt">Today's Top 3 (Non-Negotiables)</h3>
+                            <button id="btnAddDailyTop3" class="text-xs font-semibold text-ink-volt hover:underline">+ Add</button>
+                        </div>
+                        <div id="dailyTop3List" class="space-y-2">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Today's BuJo Rapid Log -->
+                    <div class="space-y-2 pt-3 border-t border-paper-border dark:border-paper-darkBorder">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298]">Today's BuJo Log</h3>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <select id="dailyLogSig" class="rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] text-xs font-bold px-2 py-1.5 text-ink dark:text-[#f2efe9] focus:outline-none">
+                                <option value="•">•</option>
+                                <option value="○">○</option>
+                                <option value="–">–</option>
+                                <option value="★">★</option>
+                            </select>
+                            <input id="dailyLogInput" type="text" placeholder="Add to today's log..." class="flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2.5 py-1.5 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                            <button id="btnAddDailyLog" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-ink-slate text-white hover:bg-[#2f4252] transition">+</button>
+                        </div>
+                        <div id="dailyLogList" class="space-y-1.5 pt-1">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Daily Reflection / Gratitude Card -->
+                    <div class="bg-[#faf8f5] dark:bg-[#1c1b1a] rounded-xl p-3.5 border border-paper-border/80 dark:border-paper-darkBorder/80 space-y-2.5">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298]">Daily Reflection</h3>
+                        <div>
+                            <label for="dailyWinsInput" class="block text-[11px] font-medium text-ink-volt mb-0.5">Wins today / Gratitude</label>
+                            <textarea id="dailyWinsInput" rows="2" placeholder="What went well today?" class="w-full bg-transparent text-xs font-serif text-ink dark:text-[#f2efe9] placeholder-stone-400 focus:outline-none resize-none border-b border-paper-border/70 dark:border-paper-darkBorder/70 pb-1"></textarea>
+                        </div>
+                        <div>
+                            <label for="dailyTomorrowInput" class="block text-[11px] font-medium text-ink-slate dark:text-sky-300 mb-0.5">Tomorrow's focus</label>
+                            <input id="dailyTomorrowInput" type="text" placeholder="One thing to carry into tomorrow..." class="w-full bg-transparent text-xs font-serif text-ink dark:text-[#f2efe9] placeholder-stone-400 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Subtle Analog Footer -->
+    <footer class="border-t border-paper-border dark:border-paper-darkBorder bg-white/60 dark:bg-paper-darkCard/60 mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted dark:text-[#a8a298]">
+            <p>All journal entries, habits &amp; reflections are stored locally in your browser.</p>
+            <div class="flex items-center gap-3">
+                <button id="btnExportData" class="hover:text-ink-volt font-medium transition">Export JSON Backup</button>
+                <span class="opacity-40">|</span>
+                <label for="importFileInput" class="hover:text-ink-volt font-medium transition cursor-pointer">Import JSON</label>
+                <input id="importFileInput" type="file" accept=".json" class="hidden">
+                <span class="opacity-40">|</span>
+                <button id="btnResetData" class="hover:text-rose-600 dark:hover:text-rose-400 font-medium transition">Reset / Clear</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Convert / Migrate Modal (BuJo -> Ink+Volt) -->
+    <div id="convertModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-paper-darkCard rounded-2xl shadow-xl border border-paper-border dark:border-paper-darkBorder w-full max-w-lg overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 border-b border-paper-border dark:border-paper-darkBorder flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Convert / Migrate (&gt;)</h3>
+                    <p class="text-[11px] text-ink-muted dark:text-[#a8a298]">Turn a raw thought into an actionable goal</p>
+                </div>
+                <button id="closeConvertModal" class="text-ink-muted hover:text-ink dark:hover:text-white p-1">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298] mb-1">Entry Text</label>
+                    <input id="convertTitleInput" type="text" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3.5 py-2 text-sm text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298] mb-1">Destination</label>
+                        <select id="convertDestSelect" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-xs font-medium text-ink dark:text-[#f2efe9]">
+                            <option value="weekly">Weekly Priority</option>
+                            <option value="dailyTop3">Daily Top 3</option>
+                            <option value="dailyLog">Daily Rapid Log</option>
+                            <option value="inboxNote">Tagged Note in Inbox</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298] mb-1">Category</label>
+                        <select id="convertCategorySelect" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-xs font-medium text-ink dark:text-[#f2efe9]">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Outdoors/Training">Outdoors/Training</option>
+                            <option value="Creative">Creative</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Optional Sub-steps for Weekly Priority -->
+                <div id="convertSubstepsSection" class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298]">Sub-Steps (optional)</label>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btnSmartBreakDown" class="text-[11px] font-semibold text-ink-volt hover:underline">✨ Smart Break Down</button>
+                            <button type="button" id="btnAddConvertStep" class="text-[11px] font-medium text-ink-slate dark:text-sky-300 hover:underline">+ Step</button>
+                        </div>
+                    </div>
+                    <div id="convertStepsContainer" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-[#faf8f5] dark:bg-[#1c1b1a] border-t border-paper-border dark:border-paper-darkBorder flex items-center justify-end gap-2">
+                <button id="cancelConvertModal" class="px-4 py-2 rounded-xl text-xs font-medium text-ink-muted hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">Cancel</button>
+                <button id="confirmConvertModal" class="px-4 py-2 rounded-xl text-xs font-semibold bg-ink-volt hover:bg-ink-voltHover text-white shadow-sm transition">Confirm &amp; Migrate (&gt;)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review & Migration Ritual Modal -->
+    <div id="migrateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-paper-darkCard rounded-2xl shadow-xl border border-paper-border dark:border-paper-darkBorder w-full max-w-lg overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 border-b border-paper-border dark:border-paper-darkBorder flex items-center justify-between">
+                <div>
+                    <h3 id="migrateModalTitle" class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Migration Ritual</h3>
+                    <p id="migrateModalSubtitle" class="text-[11px] text-ink-muted dark:text-[#a8a298]">Decide what earns your attention next.</p>
+                </div>
+                <button id="closeMigrateModal" class="text-ink-muted hover:text-ink dark:hover:text-white p-1">✕</button>
+            </div>
+            <div id="migrateItemsContainer" class="p-5 space-y-2.5 max-h-80 overflow-y-auto">
+                <!-- Unfinished items injected here -->
+            </div>
+            <div class="px-6 py-3.5 bg-[#faf8f5] dark:bg-[#1c1b1a] border-t border-paper-border dark:border-paper-darkBorder flex justify-end">
+                <button id="doneMigrateModal" class="px-4 py-2 rounded-xl text-xs font-semibold bg-ink-slate text-white hover:bg-[#2f4252] transition">Done Reviewing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-paper-darkCard rounded-2xl shadow-xl border border-paper-border dark:border-paper-darkBorder w-full max-w-sm p-5 space-y-4 animate-fade-in">
+            <h3 id="confirmModalTitle" class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Are you sure?</h3>
+            <p id="confirmModalMessage" class="text-xs text-ink-muted dark:text-[#c9c3b8]">This action cannot be undone.</p>
+            <div class="flex justify-end gap-2">
+                <button id="confirmModalCancel" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-ink-muted hover:bg-stone-100 dark:hover:bg-stone-800 transition">Cancel</button>
+                <button id="confirmModalOk" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule / Future Log Modal -->
+    <div id="scheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-paper-darkCard rounded-2xl shadow-xl border border-paper-border dark:border-paper-darkBorder w-full max-w-sm p-5 space-y-4 animate-fade-in">
+            <h3 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Schedule (&lt;) to Future Log</h3>
+            <div class="space-y-3">
+                <div>
+                    <label for="scheduleDateInput" class="block text-[11px] font-medium text-ink-muted dark:text-[#a8a298] mb-1">Pick a Date</label>
+                    <input id="scheduleDateInput" type="date" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-sm text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                </div>
+                <div>
+                    <label for="scheduleNoteInput" class="block text-[11px] font-medium text-ink-muted dark:text-[#a8a298] mb-1">Optional Note (e.g., Next Tuesday, Afternoon)</label>
+                    <input id="scheduleNoteInput" type="text" placeholder="e.g., Next Tuesday, Next Month..." class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-sm text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button id="cancelScheduleModal" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-ink-muted hover:bg-stone-100 dark:hover:bg-stone-800 transition">Cancel</button>
+                <button id="confirmScheduleModal" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink-slate text-white hover:bg-[#2f4252] transition">Save (&lt;)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completed Archive Log Modal -->
+    <div id="archiveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-paper-darkCard rounded-2xl shadow-xl border border-paper-border dark:border-paper-darkBorder w-full max-w-2xl overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 border-b border-paper-border dark:border-paper-darkBorder flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Completed Archive Log</h3>
+                    <p class="text-[11px] text-ink-muted dark:text-[#a8a298]">Merge finished tasks here to keep your daily and weekly spreads clean.</p>
+                </div>
+                <button id="closeArchiveModal" class="text-ink-muted hover:text-ink dark:hover:text-white p-1">✕</button>
+            </div>
+            <div class="px-6 py-3 bg-[#faf8f5] dark:bg-[#1c1b1a] border-b border-paper-border dark:border-paper-darkBorder flex flex-wrap items-center justify-between gap-2">
+                <button id="btnMergeCompleted" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink-volt hover:bg-ink-voltHover text-white shadow-sm transition">
+                    Merge All Completed Tasks Now
+                </button>
+                <button id="btnClearArchive" class="px-3 py-1.5 rounded-xl text-xs font-medium text-ink-muted hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition">
+                    Clear Archive
+                </button>
+            </div>
+            <div id="archiveListContainer" class="p-5 space-y-2 max-h-96 overflow-y-auto">
+                <!-- Rendered via JS -->
+            </div>
+            <div class="px-6 py-3.5 bg-[#faf8f5] dark:bg-[#1c1b1a] border-t border-paper-border dark:border-paper-darkBorder flex justify-end">
+                <button id="doneArchiveModal" class="px-4 py-2 rounded-xl text-xs font-semibold bg-ink-slate text-white hover:bg-[#2f4252] transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Logic -->
+    <script>
+        (function() {
+            const STORAGE_KEY = 'ideas_to_goals_bujo_inkvolt_v1';
+            const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+            const defaultState = {
+                settings: {
+                    darkMode: false,
+                    dotGrid: true,
+                    compassOpen: true
+                },
+                compass: {
+                    theme: '',
+                    milestone: ''
+                },
+                weeklyIntent: '',
+                inbox: [],
+                weeklyPriorities: [],
+                habits: [],
+                dailyTop3: [],
+                dailyLog: [],
+                dailyReflection: {
+                    wins: '',
+                    tomorrow: ''
+                },
+                archive: []
+            };
+
+            let state = loadState();
+            let activeCaptureSig = '•';
+            let activeInboxFilter = 'all';
+            let convertContext = null; // { inboxId }
+            let scheduleTargetId = null;
+            let confirmCallback = null;
+
+            // --- Persistence ---
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && Array.isArray(parsed.inbox) && Array.isArray(parsed.weeklyPriorities)) {
+                            if (!Array.isArray(parsed.archive)) parsed.archive = [];
+                            return parsed;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Failed to parse saved journal state.', e);
+                }
+                return JSON.parse(JSON.stringify(defaultState));
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {
+                    console.warn('Failed to save state.', e);
+                }
+            }
+
+            // --- Helpers ---
+            function uid(prefix) {
+                return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+            }
+
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str || '';
+                return div.innerHTML;
+            }
+
+            function getTodayStr() {
+                const d = new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${y}-${m}-${day}`;
+            }
+
+            function formatShortDate(dateStr) {
+                if (!dateStr) return '';
+                const [y, m, d] = dateStr.split('-').map(Number);
+                if (!y || !m || !d) return dateStr;
+                const dt = new Date(y, m - 1, d);
+                return dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+            }
+
+            function showToast(msg, tone = 'default') {
+                const container = document.getElementById('toastContainer');
+                const el = document.createElement('div');
+                const styles = {
+                    default: 'bg-ink text-white border-stone-700',
+                    volt: 'bg-ink-volt text-white border-orange-700',
+                    slate: 'bg-ink-slate text-white border-slate-700'
+                };
+                el.className = `pointer-events-auto px-3.5 py-2 rounded-xl text-xs font-medium shadow-lg border animate-fade-in ${styles[tone] || styles.default}`;
+                el.textContent = msg;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transition = 'opacity 0.25s ease';
+                    setTimeout(() => el.remove(), 250);
+                }, 2400);
+            }
+
+            function openConfirm(title, message, onConfirm) {
+                document.getElementById('confirmModalTitle').textContent = title;
+                document.getElementById('confirmModalMessage').textContent = message;
+                confirmCallback = onConfirm;
+                const m = document.getElementById('confirmModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function closeConfirm() {
+                const m = document.getElementById('confirmModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+                confirmCallback = null;
+            }
+
+            function smartBreakDownSuggestions(text, category) {
+                const lower = text.toLowerCase();
+                if (lower.includes('hike') || lower.includes('trail') || lower.includes('run') || category === 'Outdoors/Training') {
+                    return [
+                        'Check gear list & weather forecast',
+                        'Complete one 30-min training session',
+                        'Log route notes or mileage afterward'
+                    ];
+                }
+                if (lower.includes('write') || lower.includes('newsletter') || lower.includes('draft') || category === 'Creative') {
+                    return [
+                        'Jot down 3 bullet points for the outline',
+                        'Write a rough first draft (20 min)',
+                        'Edit and trim for clarity'
+                    ];
+                }
+                return [
+                    'Define what "done" looks like in one sentence',
+                    'Block 25 minutes of focused time for step 1',
+                    'Review progress and decide the next small action'
+                ];
+            }
+
+            // --- Apply Settings ---
+            function applySettings() {
+                if (state.settings.darkMode) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+                if (state.settings.dotGrid) {
+                    document.body.classList.add('dot-grid');
+                } else {
+                    document.body.classList.remove('dot-grid');
+                }
+                const compassBody = document.getElementById('compassBody');
+                const chevron = document.getElementById('compassChevron');
+                if (state.settings.compassOpen) {
+                    compassBody.classList.remove('hidden');
+                    chevron.style.transform = 'rotate(0deg)';
+                } else {
+                    compassBody.classList.add('hidden');
+                    chevron.style.transform = 'rotate(-90deg)';
+                }
+            }
+
+            // --- Render All ---
+            function renderAll() {
+                renderInbox();
+                renderWeekly();
+                renderHabits();
+                renderDaily();
+                updateStats();
+                saveState();
+            }
+
+            function updateStats() {
+                const openInbox = state.inbox.filter(i => i.status === 'open').length;
+                document.getElementById('statInboxCount').textContent = openInbox;
+                document.getElementById('inboxBadge').textContent = openInbox;
+                document.getElementById('statArchiveCount').textContent = (state.archive || []).length;
+
+                const wkTotal = state.weeklyPriorities.length;
+                const wkDone = state.weeklyPriorities.filter(w => w.completed).length;
+                const wkPct = wkTotal === 0 ? 0 : Math.round((wkDone / wkTotal) * 100);
+                document.getElementById('statWeeklyProgress').textContent = `${wkPct}%`;
+
+                const dailyItems = [
+                    ...state.dailyTop3,
+                    ...state.dailyLog.filter(l => l.sig !== '–') // notes don't count against completion
+                ];
+                const dailyActive = dailyItems.filter(d => d.status !== 'strike');
+                const dailyDone = dailyActive.filter(d => d.status === 'done').length;
+                const dailyPct = dailyActive.length === 0 ? 0 : Math.round((dailyDone / dailyActive.length) * 100);
+
+                document.getElementById('statDailyProgress').textContent = `${dailyPct}%`;
+                document.getElementById('dailyRingPercent').textContent = `${dailyPct}%`;
+                document.getElementById('dailyCountText').textContent = `${dailyDone} of ${dailyActive.length} completed`;
+
+                const circumference = 113.1;
+                document.getElementById('dailyProgressRing').style.strokeDashoffset = circumference - (dailyPct / 100) * circumference;
+            }
+
+            function renderInbox() {
+                const container = document.getElementById('inboxList');
+                const today = getTodayStr();
+                let items = [...state.inbox];
+                if (activeInboxFilter === 'open') {
+                    items = items.filter(i => i.status === 'open');
+                } else if (activeInboxFilter === 'scheduled') {
+                    items = items.filter(i => i.dueDate || i.schedule || i.status === 'scheduled');
+                    items.sort((a, b) => (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99'));
+                } else if (activeInboxFilter !== 'all') {
+                    items = items.filter(i => i.sig === activeInboxFilter);
+                }
+
+                if (activeInboxFilter !== 'scheduled') {
+                    // Keep undated & due-today/past items at the top; push future-dated items down
+                    items.sort((a, b) => {
+                        const aFuture = a.dueDate && a.dueDate > today ? 1 : 0;
+                        const bFuture = b.dueDate && b.dueDate > today ? 1 : 0;
+                        if (aFuture !== bFuture) return aFuture - bFuture;
+                        if (aFuture && bFuture) return a.dueDate.localeCompare(b.dueDate);
+                        return 0;
+                    });
+                }
+
+                if (items.length === 0) {
+                    container.innerHTML = `<p class="text-xs text-center text-ink-muted dark:text-[#a8a298] py-8">No entries matching this filter.</p>`;
+                    return;
+                }
+
+                container.innerHTML = items.map(item => {
+                    const isDone = item.status === 'done';
+                    const isMigrated = item.status === 'migrated';
+                    const isScheduled = item.status === 'scheduled';
+                    const isStrike = item.status === 'strike';
+                    const isFuture = item.dueDate && item.dueDate > today;
+
+                    let displaySig = item.sig;
+                    if (isDone) displaySig = '×';
+                    else if (isMigrated) displaySig = '>';
+                    else if (isScheduled) displaySig = '<';
+
+                    const sigColor = item.sig === '★' ? 'text-ink-volt' : (isDone ? 'text-emerald-700 dark:text-emerald-400' : 'text-ink-slate dark:text-sky-300');
+
+                    return `
+                        <div class="p-3 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border/80 dark:border-paper-darkBorder/80 space-y-2 animate-fade-in ${isFuture ? 'opacity-75' : ''}">
+                            <div class="flex items-start gap-2.5">
+                                <button title="Toggle Complete (×)" onclick="bujo.toggleInboxDone('${item.id}')" class="mt-0.5 w-5 h-5 flex-shrink-0 rounded flex items-center justify-center font-bold text-sm hover:bg-stone-200/70 dark:hover:bg-stone-800 ${sigColor}">
+                                    ${displaySig}
+                                </button>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm leading-snug text-ink dark:text-[#f2efe9] ${isDone || isStrike ? 'bujo-strike' : ''} ${isMigrated ? 'bujo-migrated' : ''}">${escapeHtml(item.text)}</p>
+                                    <div class="flex items-center flex-wrap gap-1.5 mt-1 text-[10px]">
+                                        ${item.category ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-ink-muted dark:text-[#c9c3b8]">${escapeHtml(item.category)}</span>` : ''}
+                                        ${item.dueDate ? `<span class="px-1.5 py-0.5 rounded ${isFuture ? 'bg-stone-200/70 dark:bg-stone-800 text-ink-muted' : 'bg-orange-50 dark:bg-orange-900/30 text-ink-volt'} font-medium">📅 ${escapeHtml(formatShortDate(item.dueDate))}</span>` : ''}
+                                        ${item.schedule ? `<span class="px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-900/30 text-ink-slate dark:text-sky-300 font-medium">&lt; ${escapeHtml(item.schedule)}</span>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 pt-1 border-t border-paper-border/50 dark:border-paper-darkBorder/50 text-[10px]">
+                                <button onclick="bujo.toggleInboxDone('${item.id}')" class="px-1.5 py-0.5 rounded font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 transition">× Done</button>
+                                <button onclick="bujo.openConvert('${item.id}')" class="px-1.5 py-0.5 rounded font-semibold hover:bg-orange-50 dark:hover:bg-orange-900/30 text-ink-volt transition">&gt; Migrate</button>
+                                <button onclick="bujo.openSchedule('${item.id}')" class="px-1.5 py-0.5 rounded font-semibold hover:bg-sky-50 dark:hover:bg-sky-900/30 text-ink-slate dark:text-sky-300 transition">&lt; Schedule</button>
+                                <button onclick="bujo.strikeInbox('${item.id}')" class="px-1.5 py-0.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-ink-muted transition">Strike</button>
+                                <button onclick="bujo.deleteInbox('${item.id}')" class="ml-auto px-1.5 py-0.5 rounded text-stone-400 hover:text-rose-600 transition">Del</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderWeekly() {
+                const container = document.getElementById('weeklyList');
+                if (state.weeklyPriorities.length === 0) {
+                    container.innerHTML = `<p class="text-xs text-center text-ink-muted dark:text-[#a8a298] py-4">No weekly priorities yet. Migrate from Inbox or click + Add.</p>`;
+                    return;
+                }
+
+                container.innerHTML = state.weeklyPriorities.map(wp => {
+                    const subDone = wp.subtasks.filter(s => s.done).length;
+                    const subTotal = wp.subtasks.length;
+                    const pct = wp.completed ? 100 : (subTotal ? Math.round((subDone / subTotal) * 100) : 0);
+
+                    const subsHtml = wp.subtasks.map(st => `
+                        <div class="flex items-center justify-between gap-2 group py-0.5">
+                            <label class="flex items-center gap-2 text-xs cursor-pointer flex-1 min-w-0">
+                                <input type="checkbox" ${st.done ? 'checked' : ''} onchange="bujo.toggleWeeklySub('${wp.id}', '${st.id}')" class="w-3.5 h-3.5 rounded accent-ink-volt">
+                                <span class="truncate text-ink dark:text-[#edeae4] ${st.done ? 'bujo-strike' : ''}">${escapeHtml(st.text)}</span>
+                            </label>
+                            <button onclick="bujo.sendSubToDaily('${wp.id}', '${st.id}')" class="opacity-0 group-hover:opacity-100 text-[10px] font-semibold text-ink-volt px-1.5 py-0.5 rounded bg-orange-50 dark:bg-orange-900/30 transition">&gt; Today</button>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div class="p-3.5 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder space-y-2.5 animate-fade-in">
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" ${wp.completed ? 'checked' : ''} onchange="bujo.toggleWeeklyPriority('${wp.id}')" class="mt-1 w-4 h-4 rounded accent-ink-volt cursor-pointer">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-serif font-semibold leading-snug text-ink dark:text-[#f2efe9] ${wp.completed ? 'bujo-strike' : ''}">${escapeHtml(wp.title)}</h4>
+                                    <div class="flex items-center gap-2 mt-1 text-[10px]">
+                                        <span class="px-1.5 py-0.5 rounded bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-ink-muted">${escapeHtml(wp.category || 'General')}</span>
+                                        <span class="text-ink-muted ml-auto">${pct}%</span>
+                                    </div>
+                                </div>
+                                <button onclick="bujo.deleteWeeklyPriority('${wp.id}')" class="text-stone-400 hover:text-rose-600 text-xs px-1">✕</button>
+                            </div>
+                            <div class="w-full h-1 rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
+                                <div class="h-full bg-ink-volt transition-all duration-300" style="width:${pct}%"></div>
+                            </div>
+                            ${subTotal > 0 ? `<div class="pt-1 border-t border-paper-border/60 dark:border-paper-darkBorder/60 space-y-0.5">${subsHtml}</div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderHabits() {
+                const container = document.getElementById('habitsContainer');
+                if (state.habits.length === 0) {
+                    container.innerHTML = `<p class="text-[11px] text-ink-muted">Add a habit to track weekly momentum.</p>`;
+                    return;
+                }
+
+                container.innerHTML = state.habits.map(habit => `
+                    <div class="flex items-center justify-between gap-2 bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 rounded-xl border border-paper-border/70 dark:border-paper-darkBorder/70">
+                        <span class="text-xs font-medium text-ink dark:text-[#edeae4] truncate flex-1">${escapeHtml(habit.name)}</span>
+                        <div class="flex items-center gap-1">
+                            ${habit.days.map((done, idx) => `
+                                <button onclick="bujo.toggleHabitDay('${habit.id}', ${idx})" class="w-6 h-6 rounded-md text-[10px] font-bold transition border ${done ? 'bg-ink-volt border-ink-volt text-white' : 'bg-white dark:bg-paper-darkCard border-paper-border dark:border-paper-darkBorder text-ink-muted hover:border-ink-volt'}">
+                                    ${DAYS[idx]}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <button onclick="bujo.deleteHabit('${habit.id}')" class="text-stone-400 hover:text-rose-500 text-xs pl-1">✕</button>
+                    </div>
+                `).join('');
+            }
+
+            function renderDaily() {
+                // Top 3
+                const top3Container = document.getElementById('dailyTop3List');
+                if (state.dailyTop3.length === 0) {
+                    top3Container.innerHTML = `<p class="text-xs text-ink-muted py-2">Pick up to 3 non-negotiables for today.</p>`;
+                } else {
+                    top3Container.innerHTML = state.dailyTop3.map((item, idx) => `
+                        <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder">
+                            <span class="w-5 h-5 rounded-full bg-ink-volt/15 text-ink-volt text-[10px] font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                            <input type="checkbox" ${item.status === 'done' ? 'checked' : ''} onchange="bujo.toggleDailyTop3('${item.id}')" class="w-4 h-4 rounded accent-ink-volt cursor-pointer">
+                            <span class="text-sm flex-1 text-ink dark:text-[#f2efe9] ${item.status === 'done' ? 'bujo-strike' : ''}">${escapeHtml(item.text)}</span>
+                            <button onclick="bujo.deleteDailyTop3('${item.id}')" class="text-stone-400 hover:text-rose-500 text-xs">✕</button>
+                        </div>
+                    `).join('');
+                }
+
+                // Rapid Log
+                const logContainer = document.getElementById('dailyLogList');
+                if (state.dailyLog.length === 0) {
+                    logContainer.innerHTML = `<p class="text-xs text-ink-muted py-2">No daily log entries yet.</p>`;
+                } else {
+                    logContainer.innerHTML = state.dailyLog.map(entry => {
+                        const isDone = entry.status === 'done';
+                        const isStrike = entry.status === 'strike';
+                        const displaySig = isDone ? '×' : entry.sig;
+                        return `
+                            <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-stone-100/80 dark:hover:bg-stone-800/50 group">
+                                <button title="Cycle Signifier" onclick="bujo.cycleDailyLogSig('${entry.id}')" class="w-5 text-center font-bold text-sm ${entry.sig === '★' ? 'text-ink-volt' : (isDone ? 'text-emerald-700 dark:text-emerald-400' : 'text-ink-slate dark:text-sky-300')}">
+                                    ${displaySig}
+                                </button>
+                                <span onclick="bujo.toggleDailyLogDone('${entry.id}')" class="flex-1 text-xs cursor-pointer text-ink dark:text-[#edeae4] ${isDone || isStrike ? 'bujo-strike' : ''}">${escapeHtml(entry.text)}</span>
+                                <button title="Move back to Inbox" onclick="bujo.returnDailyLogToInbox('${entry.id}')" class="opacity-0 group-hover:opacity-100 text-[10px] text-ink-muted hover:text-ink-volt transition px-1">&lt;</button>
+                                <button onclick="bujo.deleteDailyLog('${entry.id}')" class="opacity-0 group-hover:opacity-100 text-[10px] text-stone-400 hover:text-rose-500 transition px-1">✕</button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // --- Convert / Migrate Modal ---
+            function openConvertModal(inboxId) {
+                const item = state.inbox.find(i => i.id === inboxId);
+                if (!item) return;
+                convertContext = { inboxId };
+                document.getElementById('convertTitleInput').value = item.text;
+                document.getElementById('convertCategorySelect').value = item.category || 'Personal';
+                document.getElementById('convertDestSelect').value = 'weekly';
+                document.getElementById('convertStepsContainer').innerHTML = '';
+                document.getElementById('convertSubstepsSection').classList.remove('hidden');
+
+                const m = document.getElementById('convertModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function appendConvertStep(val = '') {
+                const c = document.getElementById('convertStepsContainer');
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-1.5';
+                row.innerHTML = `
+                    <input type="text" value="${escapeHtml(val)}" placeholder="Sub-step..." class="convert-step-input flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2.5 py-1 text-xs text-ink dark:text-[#f2efe9]">
+                    <button type="button" onclick="this.parentElement.remove()" class="text-stone-400 hover:text-rose-500 text-xs px-1">✕</button>
+                `;
+                c.appendChild(row);
+            }
+
+            function closeConvertModal() {
+                const m = document.getElementById('convertModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+                convertContext = null;
+            }
+
+            // --- Migration Ritual Modal ---
+            function renderArchive() {
+                const container = document.getElementById('archiveListContainer');
+                const items = state.archive || [];
+                if (items.length === 0) {
+                    container.innerHTML = `<p class="text-xs text-center text-ink-muted dark:text-[#a8a298] py-8">No archived tasks yet. Check off tasks and click <strong>Merge All Completed Tasks Now</strong>.</p>`;
+                    return;
+                }
+                container.innerHTML = items.map(item => `
+                    <div class="p-3 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border/80 dark:border-paper-darkBorder/80 flex items-start justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm text-ink dark:text-[#f2efe9] leading-snug"><span class="text-emerald-700 dark:text-emerald-400 font-bold mr-1">×</span>${escapeHtml(item.text)}</p>
+                            <div class="flex items-center flex-wrap gap-2 mt-1 text-[10px] text-ink-muted dark:text-[#a8a298]">
+                                <span class="px-1.5 py-0.5 rounded bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder">${escapeHtml(item.source)}</span>
+                                <span>Archived ${escapeHtml(formatShortDate(item.archivedAt))}</span>
+                            </div>
+                        </div>
+                        <button onclick="bujo.deleteArchiveItem('${item.id}')" class="text-stone-400 hover:text-rose-500 text-xs px-1" title="Remove from Archive">✕</button>
+                    </div>
+                `).join('');
+            }
+
+            function mergeCompletedToArchive() {
+                if (!Array.isArray(state.archive)) state.archive = [];
+                const today = getTodayStr();
+                let count = 0;
+
+                const doneInbox = state.inbox.filter(i => i.status === 'done');
+                doneInbox.forEach(i => {
+                    state.archive.unshift({ id: uid('ar'), text: i.text, source: 'Inbox', archivedAt: today });
+                    count++;
+                });
+                state.inbox = state.inbox.filter(i => i.status !== 'done');
+
+                const doneWeekly = state.weeklyPriorities.filter(w => w.completed);
+                doneWeekly.forEach(w => {
+                    state.archive.unshift({ id: uid('ar'), text: w.title, source: 'Weekly Priority', archivedAt: today });
+                    count++;
+                });
+                state.weeklyPriorities = state.weeklyPriorities.filter(w => !w.completed);
+
+                const doneTop3 = state.dailyTop3.filter(d => d.status === 'done');
+                doneTop3.forEach(d => {
+                    state.archive.unshift({ id: uid('ar'), text: d.text, source: 'Daily Top 3', archivedAt: today });
+                    count++;
+                });
+                state.dailyTop3 = state.dailyTop3.filter(d => d.status !== 'done');
+
+                const doneLog = state.dailyLog.filter(l => l.status === 'done');
+                doneLog.forEach(l => {
+                    state.archive.unshift({ id: uid('ar'), text: l.text, source: 'Daily Log', archivedAt: today });
+                    count++;
+                });
+                state.dailyLog = state.dailyLog.filter(l => l.status !== 'done');
+
+                renderAll();
+                renderArchive();
+                if (count > 0) {
+                    showToast(`Merged ${count} completed task${count === 1 ? '' : 's'} into Archive`, 'volt');
+                } else {
+                    showToast('No completed tasks to merge right now', 'slate');
+                }
+            }
+
+            function openMigrationRitual(scope) {
+                const container = document.getElementById('migrateItemsContainer');
+                const title = document.getElementById('migrateModalTitle');
+                const subtitle = document.getElementById('migrateModalSubtitle');
+
+                if (scope === 'weekly') {
+                    title.textContent = 'End of Week Migration Ritual';
+                    subtitle.textContent = 'Review unfinished weekly priorities and decide what carries forward.';
+                    const unfinished = state.weeklyPriorities.filter(w => !w.completed);
+                    if (unfinished.length === 0) {
+                        container.innerHTML = `<p class="text-sm text-center text-ink-muted py-6">All weekly priorities are complete! 🎉</p>`;
+                    } else {
+                        container.innerHTML = unfinished.map(w => `
+                            <div class="p-3 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder flex flex-col gap-2">
+                                <p class="text-sm font-serif text-ink dark:text-[#f2efe9]">${escapeHtml(w.title)}</p>
+                                <div class="flex items-center gap-2 text-[11px]">
+                                    <button onclick="bujo.migrateAction('weekly', '${w.id}', 'keep')" class="px-2.5 py-1 rounded-lg bg-ink-volt text-white font-semibold">&gt; Carry to Next Week</button>
+                                    <button onclick="bujo.migrateAction('weekly', '${w.id}', 'inbox')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-ink-slate dark:text-sky-300 font-medium">&lt; Return to Inbox</button>
+                                    <button onclick="bujo.migrateAction('weekly', '${w.id}', 'drop')" class="ml-auto px-2 py-1 rounded-lg text-stone-400 hover:text-rose-600">Drop</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                } else {
+                    title.textContent = 'End of Day Migration Ritual';
+                    subtitle.textContent = 'Clear open tasks from today so you start tomorrow fresh.';
+                    const openTop3 = state.dailyTop3.filter(d => d.status === 'open');
+                    const openLog = state.dailyLog.filter(l => l.status === 'open' && l.sig !== '–');
+                    const all = [
+                        ...openTop3.map(d => ({ ...d, kind: 'top3' })),
+                        ...openLog.map(l => ({ ...l, kind: 'log' }))
+                    ];
+                    if (all.length === 0) {
+                        container.innerHTML = `<p class="text-sm text-center text-ink-muted py-6">Nothing left open for today! Well done.</p>`;
+                    } else {
+                        container.innerHTML = all.map(item => `
+                            <div class="p-3 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder flex flex-col gap-2">
+                                <p class="text-sm text-ink dark:text-[#f2efe9]">${escapeHtml(item.text)}</p>
+                                <div class="flex items-center gap-2 text-[11px]">
+                                    <button onclick="bujo.migrateAction('${item.kind}', '${item.id}', 'keep')" class="px-2.5 py-1 rounded-lg bg-ink-volt text-white font-semibold">&gt; Keep for Tomorrow</button>
+                                    <button onclick="bujo.migrateAction('${item.kind}', '${item.id}', 'inbox')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-ink-slate dark:text-sky-300 font-medium">&lt; Return to Inbox</button>
+                                    <button onclick="bujo.migrateAction('${item.kind}', '${item.id}', 'drop')" class="ml-auto px-2 py-1 rounded-lg text-stone-400 hover:text-rose-600">Drop</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+
+                const m = document.getElementById('migrateModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            // --- Public Actions ---
+            window.bujo = {
+                toggleInboxDone(id) {
+                    const item = state.inbox.find(i => i.id === id);
+                    if (!item) return;
+                    item.status = item.status === 'done' ? 'open' : 'done';
+                    renderAll();
+                },
+                strikeInbox(id) {
+                    const item = state.inbox.find(i => i.id === id);
+                    if (!item) return;
+                    item.status = item.status === 'strike' ? 'open' : 'strike';
+                    renderAll();
+                },
+                deleteInbox(id) {
+                    state.inbox = state.inbox.filter(i => i.id !== id);
+                    renderAll();
+                },
+                openConvert(id) {
+                    openConvertModal(id);
+                },
+                openSchedule(id) {
+                    const item = state.inbox.find(i => i.id === id);
+                    if (!item) return;
+                    scheduleTargetId = id;
+                    document.getElementById('scheduleDateInput').value = item.dueDate || '';
+                    document.getElementById('scheduleNoteInput').value = item.schedule || '';
+                    const m = document.getElementById('scheduleModal');
+                    m.classList.remove('hidden');
+                    m.classList.add('flex');
+                },
+                deleteArchiveItem(id) {
+                    state.archive = (state.archive || []).filter(a => a.id !== id);
+                    renderArchive();
+                    updateStats();
+                    saveState();
+                },
+                toggleWeeklyPriority(id) {
+                    const wp = state.weeklyPriorities.find(w => w.id === id);
+                    if (!wp) return;
+                    wp.completed = !wp.completed;
+                    if (wp.completed) wp.subtasks.forEach(s => s.done = true);
+                    renderAll();
+                },
+                toggleWeeklySub(wpId, subId) {
+                    const wp = state.weeklyPriorities.find(w => w.id === wpId);
+                    if (!wp) return;
+                    const s = wp.subtasks.find(x => x.id === subId);
+                    if (!s) return;
+                    s.done = !s.done;
+                    wp.completed = wp.subtasks.length > 0 && wp.subtasks.every(x => x.done);
+                    renderAll();
+                },
+                sendSubToDaily(wpId, subId) {
+                    const wp = state.weeklyPriorities.find(w => w.id === wpId);
+                    if (!wp) return;
+                    const s = wp.subtasks.find(x => x.id === subId);
+                    if (!s) return;
+                    state.dailyLog.unshift({ id: uid('dl'), sig: '•', text: s.text, status: s.done ? 'done' : 'open' });
+                    renderAll();
+                    showToast('Sent step to Today’s BuJo Log', 'volt');
+                },
+                deleteWeeklyPriority(id) {
+                    state.weeklyPriorities = state.weeklyPriorities.filter(w => w.id !== id);
+                    renderAll();
+                },
+                toggleHabitDay(id, dayIdx) {
+                    const h = state.habits.find(x => x.id === id);
+                    if (!h) return;
+                    h.days[dayIdx] = !h.days[dayIdx];
+                    renderHabits();
+                    saveState();
+                },
+                deleteHabit(id) {
+                    state.habits = state.habits.filter(x => x.id !== id);
+                    renderHabits();
+                    saveState();
+                },
+                toggleDailyTop3(id) {
+                    const d = state.dailyTop3.find(x => x.id === id);
+                    if (!d) return;
+                    d.status = d.status === 'done' ? 'open' : 'done';
+                    renderAll();
+                },
+                deleteDailyTop3(id) {
+                    state.dailyTop3 = state.dailyTop3.filter(x => x.id !== id);
+                    renderAll();
+                },
+                toggleDailyLogDone(id) {
+                    const l = state.dailyLog.find(x => x.id === id);
+                    if (!l) return;
+                    l.status = l.status === 'done' ? 'open' : 'done';
+                    renderAll();
+                },
+                cycleDailyLogSig(id) {
+                    const l = state.dailyLog.find(x => x.id === id);
+                    if (!l) return;
+                    if (l.status === 'done') {
+                        l.status = 'open';
+                        renderAll();
+                        return;
+                    }
+                    const order = ['•', '○', '–', '★'];
+                    const next = order[(order.indexOf(l.sig) + 1) % order.length];
+                    l.sig = next;
+                    renderAll();
+                },
+                returnDailyLogToInbox(id) {
+                    const idx = state.dailyLog.findIndex(x => x.id === id);
+                    if (idx === -1) return;
+                    const [entry] = state.dailyLog.splice(idx, 1);
+                    state.inbox.unshift({ id: uid('in'), sig: entry.sig, status: 'open', text: entry.text, category: 'Personal', schedule: '' });
+                    renderAll();
+                    showToast('Returned to Rapid Log Inbox (<)', 'slate');
+                },
+                deleteDailyLog(id) {
+                    state.dailyLog = state.dailyLog.filter(x => x.id !== id);
+                    renderAll();
+                },
+                migrateAction(kind, id, action) {
+                    if (kind === 'weekly') {
+                        const idx = state.weeklyPriorities.findIndex(w => w.id === id);
+                        if (idx === -1) return;
+                        if (action === 'inbox') {
+                            const [w] = state.weeklyPriorities.splice(idx, 1);
+                            state.inbox.unshift({ id: uid('in'), sig: '•', status: 'open', text: w.title, category: w.category || 'Personal', schedule: '' });
+                        } else if (action === 'drop') {
+                            state.weeklyPriorities.splice(idx, 1);
+                        }
+                        renderAll();
+                        openMigrationRitual('weekly');
+                    } else {
+                        const list = kind === 'top3' ? state.dailyTop3 : state.dailyLog;
+                        const idx = list.findIndex(x => x.id === id);
+                        if (idx === -1) return;
+                        if (action === 'inbox') {
+                            const [item] = list.splice(idx, 1);
+                            state.inbox.unshift({ id: uid('in'), sig: item.sig || '•', status: 'open', text: item.text, category: item.category || 'Personal', schedule: '' });
+                        } else if (action === 'drop') {
+                            list.splice(idx, 1);
+                        }
+                        renderAll();
+                        openMigrationRitual('daily');
+                    }
+                }
+            };
+
+            // --- Bind Events ---
+            document.getElementById('darkModeToggle').addEventListener('click', () => {
+                state.settings.darkMode = !state.settings.darkMode;
+                applySettings();
+                saveState();
+            });
+
+            document.getElementById('dotGridToggle').addEventListener('click', () => {
+                state.settings.dotGrid = !state.settings.dotGrid;
+                applySettings();
+                saveState();
+            });
+
+            document.getElementById('toggleCompassBtn').addEventListener('click', () => {
+                state.settings.compassOpen = !state.settings.compassOpen;
+                applySettings();
+                saveState();
+            });
+
+            // Sync inline editorial inputs
+            const bindInput = (id, setter) => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    setter(e.target.value);
+                    saveState();
+                });
+            };
+            bindInput('compassTheme', v => state.compass.theme = v);
+            bindInput('compassMilestone', v => state.compass.milestone = v);
+            bindInput('weeklyIntentInput', v => state.weeklyIntent = v);
+            bindInput('dailyWinsInput', v => state.dailyReflection.wins = v);
+            bindInput('dailyTomorrowInput', v => state.dailyReflection.tomorrow = v);
+
+            // Capture Signifiers
+            document.querySelectorAll('#captureSignifiers .sig-pick-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#captureSignifiers .sig-pick-btn').forEach(b => {
+                        b.className = 'sig-pick-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] text-ink-muted dark:text-[#c9c3b8] hover:border-ink-slate transition';
+                    });
+                    btn.className = 'sig-pick-btn active px-2.5 py-1 rounded-lg text-xs font-semibold border border-ink-slate bg-ink-slate text-white transition';
+                    activeCaptureSig = btn.dataset.sig;
+                });
+            });
+
+            function addRapidLog() {
+                const input = document.getElementById('rapidLogInput');
+                const dateInput = document.getElementById('rapidLogDateInput');
+                const text = input.value.trim();
+                if (!text) return;
+                const dueDate = dateInput ? dateInput.value : '';
+                state.inbox.unshift({
+                    id: uid('in'),
+                    sig: activeCaptureSig,
+                    status: dueDate && dueDate > getTodayStr() ? 'scheduled' : 'open',
+                    text,
+                    category: '',
+                    schedule: '',
+                    dueDate
+                });
+                input.value = '';
+                if (dateInput) dateInput.value = '';
+                renderAll();
+                showToast(dueDate && dueDate > getTodayStr() ? 'Scheduled in Future Log (<)' : 'Added to Rapid Log Inbox', 'slate');
+            }
+            document.getElementById('btnRapidLogAdd').addEventListener('click', addRapidLog);
+            document.getElementById('rapidLogInput').addEventListener('keydown', e => {
+                if (e.key === 'Enter') addRapidLog();
+            });
+
+            // Inbox Filter Buttons
+            document.querySelectorAll('#inboxFilters .inbox-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#inboxFilters .inbox-filter-btn').forEach(b => {
+                        b.className = 'inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition';
+                    });
+                    btn.className = 'inbox-filter-btn px-2 py-1 rounded-md font-medium bg-ink-volt text-white transition';
+                    activeInboxFilter = btn.dataset.filter;
+                    renderInbox();
+                });
+            });
+
+            // Quick Add Weekly Priority / Habit / Daily Top 3
+            document.getElementById('btnAddWeeklyQuick').addEventListener('click', () => {
+                convertContext = { inboxId: null };
+                document.getElementById('convertTitleInput').value = '';
+                document.getElementById('convertDestSelect').value = 'weekly';
+                document.getElementById('convertStepsContainer').innerHTML = '';
+                document.getElementById('convertSubstepsSection').classList.remove('hidden');
+                const m = document.getElementById('convertModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            });
+
+            document.getElementById('btnAddDailyTop3').addEventListener('click', () => {
+                convertContext = { inboxId: null };
+                document.getElementById('convertTitleInput').value = '';
+                document.getElementById('convertDestSelect').value = 'dailyTop3';
+                document.getElementById('convertSubstepsSection').classList.add('hidden');
+                const m = document.getElementById('convertModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            });
+
+            document.getElementById('btnAddHabit').addEventListener('click', () => {
+                const row = document.getElementById('addHabitRow');
+                const input = document.getElementById('newHabitInput');
+                row.classList.remove('hidden');
+                row.classList.add('flex');
+                input.focus();
+            });
+
+            function submitNewHabit() {
+                const input = document.getElementById('newHabitInput');
+                const name = input.value.trim();
+                if (!name) return;
+                state.habits.push({ id: uid('hb'), name, days: [false, false, false, false, false, false, false] });
+                input.value = '';
+                document.getElementById('addHabitRow').classList.add('hidden');
+                document.getElementById('addHabitRow').classList.remove('flex');
+                renderHabits();
+                saveState();
+                showToast('Habit added to Weekly Momentum', 'volt');
+            }
+
+            document.getElementById('btnConfirmAddHabit').addEventListener('click', submitNewHabit);
+            document.getElementById('btnCancelAddHabit').addEventListener('click', () => {
+                document.getElementById('newHabitInput').value = '';
+                document.getElementById('addHabitRow').classList.add('hidden');
+                document.getElementById('addHabitRow').classList.remove('flex');
+            });
+            document.getElementById('newHabitInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') submitNewHabit();
+                if (e.key === 'Escape') {
+                    document.getElementById('btnCancelAddHabit').click();
+                }
+            });
+
+            // Daily Rapid Log Add
+            function addDailyLog() {
+                const input = document.getElementById('dailyLogInput');
+                const text = input.value.trim();
+                if (!text) return;
+                const sig = document.getElementById('dailyLogSig').value;
+                state.dailyLog.unshift({ id: uid('dl'), sig, text, status: 'open' });
+                input.value = '';
+                renderAll();
+            }
+            document.getElementById('btnAddDailyLog').addEventListener('click', addDailyLog);
+            document.getElementById('dailyLogInput').addEventListener('keydown', e => {
+                if (e.key === 'Enter') addDailyLog();
+            });
+
+            // Convert Modal Events
+            document.getElementById('convertDestSelect').addEventListener('change', (e) => {
+                const show = e.target.value === 'weekly';
+                document.getElementById('convertSubstepsSection').classList.toggle('hidden', !show);
+            });
+            document.getElementById('btnAddConvertStep').addEventListener('click', () => appendConvertStep(''));
+            document.getElementById('btnSmartBreakDown').addEventListener('click', () => {
+                const text = document.getElementById('convertTitleInput').value.trim();
+                const cat = document.getElementById('convertCategorySelect').value;
+                const steps = smartBreakDownSuggestions(text || 'this goal', cat);
+                document.getElementById('convertStepsContainer').innerHTML = '';
+                steps.forEach(s => appendConvertStep(s));
+            });
+            document.getElementById('closeConvertModal').addEventListener('click', closeConvertModal);
+            document.getElementById('cancelConvertModal').addEventListener('click', closeConvertModal);
+            document.getElementById('confirmConvertModal').addEventListener('click', () => {
+                const title = document.getElementById('convertTitleInput').value.trim();
+                if (!title) return;
+                const dest = document.getElementById('convertDestSelect').value;
+                const category = document.getElementById('convertCategorySelect').value;
+
+                if (dest === 'weekly') {
+                    const steps = Array.from(document.querySelectorAll('.convert-step-input'))
+                        .map(el => el.value.trim()).filter(Boolean)
+                        .map(text => ({ id: uid('ws'), text, done: false }));
+                    state.weeklyPriorities.unshift({ id: uid('wk'), title, category, completed: false, subtasks: steps });
+                } else if (dest === 'dailyTop3') {
+                    state.dailyTop3.push({ id: uid('dt'), text: title, category, status: 'open' });
+                } else if (dest === 'dailyLog') {
+                    state.dailyLog.unshift({ id: uid('dl'), sig: '•', text: title, status: 'open' });
+                } else if (dest === 'inboxNote') {
+                    state.inbox.unshift({ id: uid('in'), sig: '–', status: 'open', text: title, category, schedule: '' });
+                }
+
+                if (convertContext?.inboxId && dest !== 'inboxNote') {
+                    const src = state.inbox.find(i => i.id === convertContext.inboxId);
+                    if (src) src.status = 'migrated';
+                }
+
+                closeConvertModal();
+                renderAll();
+                showToast('Migrated successfully (>)', 'volt');
+            });
+
+            // Schedule Modal
+            document.getElementById('cancelScheduleModal').addEventListener('click', () => {
+                document.getElementById('scheduleModal').classList.add('hidden');
+                document.getElementById('scheduleModal').classList.remove('flex');
+                scheduleTargetId = null;
+            });
+            document.getElementById('confirmScheduleModal').addEventListener('click', () => {
+                if (scheduleTargetId) {
+                    const item = state.inbox.find(i => i.id === scheduleTargetId);
+                    if (item) {
+                        item.dueDate = document.getElementById('scheduleDateInput').value || '';
+                        item.schedule = document.getElementById('scheduleNoteInput').value.trim();
+                        item.status = (item.schedule || (item.dueDate && item.dueDate > getTodayStr())) ? 'scheduled' : 'open';
+                    }
+                }
+                document.getElementById('scheduleModal').classList.add('hidden');
+                document.getElementById('scheduleModal').classList.remove('flex');
+                scheduleTargetId = null;
+                renderAll();
+                showToast('Scheduled in Future Log (<)', 'slate');
+            });
+
+            // Archive Log Modal
+            document.getElementById('headerArchiveBtn').addEventListener('click', () => {
+                renderArchive();
+                const m = document.getElementById('archiveModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            });
+            const closeArchive = () => {
+                document.getElementById('archiveModal').classList.add('hidden');
+                document.getElementById('archiveModal').classList.remove('flex');
+            };
+            document.getElementById('closeArchiveModal').addEventListener('click', closeArchive);
+            document.getElementById('doneArchiveModal').addEventListener('click', closeArchive);
+            document.getElementById('btnMergeCompleted').addEventListener('click', mergeCompletedToArchive);
+            document.getElementById('btnClearArchive').addEventListener('click', () => {
+                if (!state.archive || state.archive.length === 0) return;
+                openConfirm('Clear Archive Log?', 'This will permanently delete all archived entries.', () => {
+                    state.archive = [];
+                    renderArchive();
+                    updateStats();
+                    saveState();
+                    showToast('Archive cleared', 'default');
+                });
+            });
+
+            // Migration Ritual Modals
+            document.getElementById('btnMigrateWeekly').addEventListener('click', () => openMigrationRitual('weekly'));
+            document.getElementById('btnMigrateDaily').addEventListener('click', () => openMigrationRitual('daily'));
+            const closeMigrate = () => {
+                document.getElementById('migrateModal').classList.add('hidden');
+                document.getElementById('migrateModal').classList.remove('flex');
+            };
+            document.getElementById('closeMigrateModal').addEventListener('click', closeMigrate);
+            document.getElementById('doneMigrateModal').addEventListener('click', closeMigrate);
+
+            // Confirm Modal
+            document.getElementById('confirmModalCancel').addEventListener('click', closeConfirm);
+            document.getElementById('confirmModalOk').addEventListener('click', () => {
+                if (typeof confirmCallback === 'function') confirmCallback();
+                closeConfirm();
+            });
+
+            // Export / Import / Reset
+            function exportBackup() {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ideas-to-goals-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Backup exported as JSON', 'slate');
+            }
+
+            function triggerImport() {
+                document.getElementById('importFileInput').click();
+            }
+
+            function handleClearAll() {
+                openConfirm(
+                    'Clear All Data?',
+                    'This will wipe all saved data from your browser and reset the journal to a completely empty slate. This cannot be undone.',
+                    () => {
+                        try {
+                            localStorage.removeItem(STORAGE_KEY);
+                        } catch (e) {
+                            console.warn('Failed to remove localStorage key.', e);
+                        }
+                        state = JSON.parse(JSON.stringify(defaultState));
+                        applySettings();
+                        hydrateFields();
+                        renderAll();
+                        showToast('All data cleared — fresh slate!', 'default');
+                    }
+                );
+            }
+
+            document.getElementById('headerExportBtn').addEventListener('click', exportBackup);
+            document.getElementById('headerImportBtn').addEventListener('click', triggerImport);
+            document.getElementById('headerClearBtn').addEventListener('click', handleClearAll);
+
+            document.getElementById('btnExportData').addEventListener('click', exportBackup);
+
+            document.getElementById('importFileInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (data && Array.isArray(data.inbox) && Array.isArray(data.weeklyPriorities)) {
+                            state = data;
+                            applySettings();
+                            hydrateFields();
+                            renderAll();
+                            showToast('Backup imported!', 'volt');
+                        } else {
+                            showToast('Invalid JSON format', 'default');
+                        }
+                    } catch {
+                        showToast('Could not read file', 'default');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            document.getElementById('btnResetData').addEventListener('click', handleClearAll);
+
+            function hydrateFields() {
+                document.getElementById('compassTheme').value = state.compass.theme || '';
+                document.getElementById('compassMilestone').value = state.compass.milestone || '';
+                document.getElementById('weeklyIntentInput').value = state.weeklyIntent || '';
+                document.getElementById('dailyWinsInput').value = state.dailyReflection.wins || '';
+                document.getElementById('dailyTomorrowInput').value = state.dailyReflection.tomorrow || '';
+            }
+
+            // --- Init ---
+            applySettings();
+            hydrateFields();
+            renderAll();
+        })();
+    </script>
+</body>
+</html>
