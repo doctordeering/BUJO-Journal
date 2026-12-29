@@ -224,10 +224,51 @@
             </div>
         </section>
 
+        <!-- 2. Big Projects Section (Overarching Goals & Tagging) -->
+        <section class="bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9] flex items-center gap-2">
+                        <span>📌</span> Big Projects
+                    </h2>
+                    <p class="text-[11px] text-ink-muted dark:text-[#a8a298]">Tag rapid logs to an overarching project. Click any card to filter the Inbox.</p>
+                </div>
+                <button id="btnToggleNewProject" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder text-ink-volt hover:border-ink-volt transition">
+                    + New Project
+                </button>
+            </div>
+
+            <!-- Inline Create Project Form -->
+            <div id="newProjectForm" class="hidden flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder animate-fade-in">
+                <input id="newProjectName" type="text" placeholder="Project name (e.g., Spring Half Marathon)" class="flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-white dark:bg-paper-darkCard px-3 py-1.5 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                <input id="newProjectNote" type="text" placeholder="Target / note (optional)" class="flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-white dark:bg-paper-darkCard px-3 py-1.5 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                <div class="flex items-center gap-2">
+                    <label for="newProjectColor" class="text-[11px] text-ink-muted">Dot:</label>
+                    <select id="newProjectColor" class="rounded-lg border border-paper-border dark:border-paper-darkBorder bg-white dark:bg-paper-darkCard px-2 py-1.5 text-xs text-ink dark:text-[#f2efe9] focus:outline-none">
+                        <option value="#c85a32">Terracotta</option>
+                        <option value="#3b5266">Slate Blue</option>
+                        <option value="#2f7d5b">Forest</option>
+                        <option value="#9b6a2f">Amber</option>
+                        <option value="#6d4c7d">Plum</option>
+                        <option value="#b44c5e">Rose</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button id="btnSaveProject" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-ink-volt text-white hover:bg-ink-voltHover transition">Save</button>
+                    <button id="btnCancelProject" type="button" class="px-2 py-1.5 rounded-lg text-xs text-ink-muted hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">✕</button>
+                </div>
+            </div>
+
+            <!-- Project Cards Grid -->
+            <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
         <!-- Three-Column Analog Journal Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-            <!-- 2. Ideas / Brain Dump Inbox (Bullet Journal Rapid Logging) -->
+            <!-- 3. Ideas / Brain Dump Inbox (Bullet Journal Rapid Logging) -->
             <section class="lg:col-span-4 bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm flex flex-col max-h-[820px]">
                 <div class="p-4 sm:p-5 border-b border-paper-border dark:border-paper-darkBorder space-y-3">
                     <div class="flex items-center justify-between">
@@ -250,21 +291,32 @@
                             <input id="rapidLogInput" type="text" placeholder="Rapid-log a thought, task, or event..." class="flex-1 rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-sm text-ink dark:text-[#f2efe9] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-ink-volt/30 focus:border-ink-volt">
                             <button id="btnRapidLogAdd" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-ink-slate hover:bg-[#2f4252] text-white transition shadow-sm">Add</button>
                         </div>
-                        <div class="flex items-center gap-2 text-[11px]">
-                            <label for="rapidLogDateInput" class="text-ink-muted dark:text-[#a8a298] whitespace-nowrap">Due / Event Date (optional):</label>
-                            <input id="rapidLogDateInput" type="date" class="flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2 py-1 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <input id="rapidLogDateInput" type="date" title="Optional Due / Event Date" class="rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2 py-1 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                            <select id="rapidLogProjectSelect" title="Tag to a Big Project" class="rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2 py-1 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                                <option value="">No project tag</option>
+                            </select>
                         </div>
                     </div>
 
-                    <!-- Quick Filter Bar by Signifier / Status -->
-                    <div class="flex items-center gap-1 overflow-x-auto pb-0.5 text-[11px]" id="inboxFilters">
-                        <button data-filter="all" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-ink-volt text-white transition">All</button>
-                        <button data-filter="•" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">• Tasks</button>
-                        <button data-filter="○" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">○ Events</button>
-                        <button data-filter="–" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">– Notes</button>
-                        <button data-filter="★" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">★ Priority</button>
-                        <button data-filter="open" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">Open</button>
-                        <button data-filter="scheduled" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">&lt; Future</button>
+                    <!-- Quick Filter Bar by Signifier / Status / Project -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-1 overflow-x-auto pb-0.5 text-[11px]" id="inboxFilters">
+                            <button data-filter="all" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-ink-volt text-white transition">All</button>
+                            <button data-filter="•" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">• Tasks</button>
+                            <button data-filter="○" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">○ Events</button>
+                            <button data-filter="–" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">– Notes</button>
+                            <button data-filter="★" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">★ Priority</button>
+                            <button data-filter="open" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">Open</button>
+                            <button data-filter="scheduled" class="inbox-filter-btn px-2 py-1 rounded-md font-medium bg-stone-100 dark:bg-stone-800 text-ink-muted dark:text-[#c9c3b8] hover:bg-stone-200 dark:hover:bg-stone-700 transition">&lt; Future</button>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px]">
+                            <label for="inboxProjectFilter" class="text-ink-muted dark:text-[#a8a298] whitespace-nowrap">Project:</label>
+                            <select id="inboxProjectFilter" class="flex-1 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-2 py-1 text-xs text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                                <option value="all">All Projects</option>
+                            </select>
+                            <button id="btnClearProjectFilter" class="hidden text-[10px] font-semibold text-ink-volt hover:underline">Clear</button>
+                        </div>
                     </div>
                 </div>
 
@@ -274,7 +326,7 @@
                 </div>
             </section>
 
-            <!-- 3. Weekly View (Ink+Volt Style) -->
+            <!-- 4. Weekly View (Ink+Volt Style) -->
             <section class="lg:col-span-4 bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm flex flex-col max-h-[820px]">
                 <div class="p-4 sm:p-5 border-b border-paper-border dark:border-paper-darkBorder flex items-center justify-between gap-2">
                     <div>
@@ -323,7 +375,7 @@
                 </div>
             </section>
 
-            <!-- 4. Daily Focus View (Combined BuJo + Ink+Volt) -->
+            <!-- 5. Daily Focus View (Combined BuJo + Ink+Volt) -->
             <section class="lg:col-span-4 bg-white dark:bg-paper-darkCard rounded-2xl border border-paper-border dark:border-paper-darkBorder shadow-sm flex flex-col max-h-[820px]">
                 <div class="p-4 sm:p-5 border-b border-paper-border dark:border-paper-darkBorder flex items-center justify-between gap-2">
                     <div class="flex items-center gap-3">
@@ -398,7 +450,7 @@
     <!-- Subtle Analog Footer -->
     <footer class="border-t border-paper-border dark:border-paper-darkBorder bg-white/60 dark:bg-paper-darkCard/60 mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted dark:text-[#a8a298]">
-            <p>All journal entries, habits &amp; reflections are stored locally in your browser.</p>
+            <p>All journal entries, projects, habits &amp; reflections are stored locally in your browser.</p>
             <div class="flex items-center gap-3">
                 <button id="btnExportData" class="hover:text-ink-volt font-medium transition">Export JSON Backup</button>
                 <span class="opacity-40">|</span>
@@ -426,7 +478,7 @@
                     <input id="convertTitleInput" type="text" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3.5 py-2 text-sm text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298] mb-1">Destination</label>
                         <select id="convertDestSelect" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-xs font-medium text-ink dark:text-[#f2efe9]">
@@ -443,6 +495,12 @@
                             <option value="Work">Work</option>
                             <option value="Outdoors/Training">Outdoors/Training</option>
                             <option value="Creative">Creative</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-[#a8a298] mb-1">Big Project</label>
+                        <select id="convertProjectSelect" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-xs font-medium text-ink dark:text-[#f2efe9]">
+                            <option value="">None</option>
                         </select>
                     </div>
                 </div>
@@ -497,14 +555,20 @@
         </div>
     </div>
 
-    <!-- Schedule / Future Log Modal -->
+    <!-- Schedule / Future Log & Project Tag Modal -->
     <div id="scheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-paper-darkCard rounded-2xl shadow-xl border border-paper-border dark:border-paper-darkBorder w-full max-w-sm p-5 space-y-4 animate-fade-in">
-            <h3 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Schedule (&lt;) to Future Log</h3>
+            <h3 class="text-base font-serif font-semibold text-ink dark:text-[#f2efe9]">Schedule (&lt;) &amp; Project Tag</h3>
             <div class="space-y-3">
                 <div>
-                    <label for="scheduleDateInput" class="block text-[11px] font-medium text-ink-muted dark:text-[#a8a298] mb-1">Pick a Date</label>
+                    <label for="scheduleDateInput" class="block text-[11px] font-medium text-ink-muted dark:text-[#a8a298] mb-1">Due / Event Date</label>
                     <input id="scheduleDateInput" type="date" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-sm text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                </div>
+                <div>
+                    <label for="scheduleProjectSelect" class="block text-[11px] font-medium text-ink-muted dark:text-[#a8a298] mb-1">Big Project Tag</label>
+                    <select id="scheduleProjectSelect" class="w-full rounded-xl border border-paper-border dark:border-paper-darkBorder bg-[#faf8f5] dark:bg-[#1c1b1a] px-3 py-2 text-sm text-ink dark:text-[#f2efe9] focus:outline-none focus:ring-2 focus:ring-ink-volt/30">
+                        <option value="">No project tag</option>
+                    </select>
                 </div>
                 <div>
                     <label for="scheduleNoteInput" class="block text-[11px] font-medium text-ink-muted dark:text-[#a8a298] mb-1">Optional Note (e.g., Next Tuesday, Afternoon)</label>
@@ -513,7 +577,7 @@
             </div>
             <div class="flex justify-end gap-2">
                 <button id="cancelScheduleModal" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-ink-muted hover:bg-stone-100 dark:hover:bg-stone-800 transition">Cancel</button>
-                <button id="confirmScheduleModal" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink-slate text-white hover:bg-[#2f4252] transition">Save (&lt;)</button>
+                <button id="confirmScheduleModal" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink-slate text-white hover:bg-[#2f4252] transition">Save</button>
             </div>
         </div>
     </div>
@@ -564,6 +628,7 @@
                     theme: '',
                     milestone: ''
                 },
+                projects: [],
                 weeklyIntent: '',
                 inbox: [],
                 weeklyPriorities: [],
@@ -580,6 +645,7 @@
             let state = loadState();
             let activeCaptureSig = '•';
             let activeInboxFilter = 'all';
+            let activeProjectFilter = 'all';
             let convertContext = null; // { inboxId }
             let scheduleTargetId = null;
             let confirmCallback = null;
@@ -592,6 +658,7 @@
                         const parsed = JSON.parse(raw);
                         if (parsed && Array.isArray(parsed.inbox) && Array.isArray(parsed.weeklyPriorities)) {
                             if (!Array.isArray(parsed.archive)) parsed.archive = [];
+                            if (!Array.isArray(parsed.projects)) parsed.projects = [];
                             return parsed;
                         }
                     }
@@ -634,6 +701,25 @@
                 if (!y || !m || !d) return dateStr;
                 const dt = new Date(y, m - 1, d);
                 return dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+            }
+
+            function getProjectById(id) {
+                if (!id) return null;
+                return (state.projects || []).find(p => p.id === id) || null;
+            }
+
+            function renderProjectBadge(projectId) {
+                const p = getProjectById(projectId);
+                if (!p) return '';
+                return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-[10px] font-medium text-ink dark:text-[#edeae4]"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:${escapeHtml(p.color || '#c85a32')}"></span>${escapeHtml(p.name)}</span>`;
+            }
+
+            function getLinkedCount(projectId) {
+                const inboxCount = state.inbox.filter(i => i.projectId === projectId && i.status !== 'strike').length;
+                const weeklyCount = state.weeklyPriorities.filter(w => w.projectId === projectId).length;
+                const top3Count = state.dailyTop3.filter(d => d.projectId === projectId).length;
+                const logCount = state.dailyLog.filter(l => l.projectId === projectId).length;
+                return inboxCount + weeklyCount + top3Count + logCount;
             }
 
             function showToast(msg, tone = 'default') {
@@ -716,14 +802,73 @@
                 }
             }
 
+            // --- Sync Project Dropdowns ---
+            function syncProjectDropdowns() {
+                const projects = state.projects || [];
+                const optionsHtml = projects.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+
+                const captureSel = document.getElementById('rapidLogProjectSelect');
+                const captureVal = captureSel.value;
+                captureSel.innerHTML = `<option value="">No project tag</option>` + optionsHtml;
+                captureSel.value = projects.some(p => p.id === captureVal) ? captureVal : '';
+
+                const filterSel = document.getElementById('inboxProjectFilter');
+                filterSel.innerHTML = `<option value="all">All Projects</option>` + optionsHtml;
+                if (activeProjectFilter !== 'all' && !projects.some(p => p.id === activeProjectFilter)) {
+                    activeProjectFilter = 'all';
+                }
+                filterSel.value = activeProjectFilter;
+
+                const clearBtn = document.getElementById('btnClearProjectFilter');
+                clearBtn.classList.toggle('hidden', activeProjectFilter === 'all');
+
+                const convertSel = document.getElementById('convertProjectSelect');
+                convertSel.innerHTML = `<option value="">None</option>` + optionsHtml;
+
+                const schedSel = document.getElementById('scheduleProjectSelect');
+                schedSel.innerHTML = `<option value="">No project tag</option>` + optionsHtml;
+            }
+
             // --- Render All ---
             function renderAll() {
+                syncProjectDropdowns();
+                renderProjects();
                 renderInbox();
                 renderWeekly();
                 renderHabits();
                 renderDaily();
                 updateStats();
                 saveState();
+            }
+
+            function renderProjects() {
+                const grid = document.getElementById('projectsGrid');
+                const projects = state.projects || [];
+                if (projects.length === 0) {
+                    grid.innerHTML = `<p class="col-span-full text-xs text-ink-muted dark:text-[#a8a298] py-2">No big projects yet. Click <strong>+ New Project</strong> to create one and tag your rapid logs.</p>`;
+                    return;
+                }
+
+                grid.innerHTML = projects.map(p => {
+                    const isSelected = activeProjectFilter === p.id;
+                    const count = getLinkedCount(p.id);
+                    return `
+                        <div onclick="bujo.toggleProjectFilter('${p.id}')" class="cursor-pointer p-3 rounded-xl border transition animate-fade-in ${isSelected ? 'bg-orange-50/70 dark:bg-orange-950/30 border-ink-volt shadow-sm' : 'bg-[#faf8f5] dark:bg-[#1c1b1a] border-paper-border dark:border-paper-darkBorder hover:border-ink-volt/60'}">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${escapeHtml(p.color || '#c85a32')}"></span>
+                                    <h3 class="text-sm font-serif font-semibold text-ink dark:text-[#f2efe9] truncate">${escapeHtml(p.name)}</h3>
+                                </div>
+                                <button onclick="event.stopPropagation(); bujo.deleteProject('${p.id}')" title="Delete Project" class="text-stone-400 hover:text-rose-600 text-xs px-1">✕</button>
+                            </div>
+                            ${p.note ? `<p class="text-[11px] text-ink-muted dark:text-[#a8a298] mt-1 line-clamp-2">${escapeHtml(p.note)}</p>` : ''}
+                            <div class="flex items-center justify-between mt-2 pt-2 border-t border-paper-border/60 dark:border-paper-darkBorder/60 text-[10px]">
+                                <span class="font-semibold text-ink-slate dark:text-sky-300">${count} linked task${count === 1 ? '' : 's'}</span>
+                                <span class="text-ink-volt font-medium">${isSelected ? 'Filtering Inbox ✓' : 'Click to filter'}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
 
             function updateStats() {
@@ -739,7 +884,7 @@
 
                 const dailyItems = [
                     ...state.dailyTop3,
-                    ...state.dailyLog.filter(l => l.sig !== '–') // notes don't count against completion
+                    ...state.dailyLog.filter(l => l.sig !== '–')
                 ];
                 const dailyActive = dailyItems.filter(d => d.status !== 'strike');
                 const dailyDone = dailyActive.filter(d => d.status === 'done').length;
@@ -757,6 +902,11 @@
                 const container = document.getElementById('inboxList');
                 const today = getTodayStr();
                 let items = [...state.inbox];
+
+                if (activeProjectFilter !== 'all') {
+                    items = items.filter(i => i.projectId === activeProjectFilter);
+                }
+
                 if (activeInboxFilter === 'open') {
                     items = items.filter(i => i.status === 'open');
                 } else if (activeInboxFilter === 'scheduled') {
@@ -767,7 +917,6 @@
                 }
 
                 if (activeInboxFilter !== 'scheduled') {
-                    // Keep undated & due-today/past items at the top; push future-dated items down
                     items.sort((a, b) => {
                         const aFuture = a.dueDate && a.dueDate > today ? 1 : 0;
                         const bFuture = b.dueDate && b.dueDate > today ? 1 : 0;
@@ -805,6 +954,7 @@
                                 <div class="flex-1 min-w-0">
                                     <p class="text-sm leading-snug text-ink dark:text-[#f2efe9] ${isDone || isStrike ? 'bujo-strike' : ''} ${isMigrated ? 'bujo-migrated' : ''}">${escapeHtml(item.text)}</p>
                                     <div class="flex items-center flex-wrap gap-1.5 mt-1 text-[10px]">
+                                        ${renderProjectBadge(item.projectId)}
                                         ${item.category ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-ink-muted dark:text-[#c9c3b8]">${escapeHtml(item.category)}</span>` : ''}
                                         ${item.dueDate ? `<span class="px-1.5 py-0.5 rounded ${isFuture ? 'bg-stone-200/70 dark:bg-stone-800 text-ink-muted' : 'bg-orange-50 dark:bg-orange-900/30 text-ink-volt'} font-medium">📅 ${escapeHtml(formatShortDate(item.dueDate))}</span>` : ''}
                                         ${item.schedule ? `<span class="px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-900/30 text-ink-slate dark:text-sky-300 font-medium">&lt; ${escapeHtml(item.schedule)}</span>` : ''}
@@ -814,7 +964,7 @@
                             <div class="flex items-center gap-1 pt-1 border-t border-paper-border/50 dark:border-paper-darkBorder/50 text-[10px]">
                                 <button onclick="bujo.toggleInboxDone('${item.id}')" class="px-1.5 py-0.5 rounded font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 transition">× Done</button>
                                 <button onclick="bujo.openConvert('${item.id}')" class="px-1.5 py-0.5 rounded font-semibold hover:bg-orange-50 dark:hover:bg-orange-900/30 text-ink-volt transition">&gt; Migrate</button>
-                                <button onclick="bujo.openSchedule('${item.id}')" class="px-1.5 py-0.5 rounded font-semibold hover:bg-sky-50 dark:hover:bg-sky-900/30 text-ink-slate dark:text-sky-300 transition">&lt; Schedule</button>
+                                <button onclick="bujo.openSchedule('${item.id}')" class="px-1.5 py-0.5 rounded font-semibold hover:bg-sky-50 dark:hover:bg-sky-900/30 text-ink-slate dark:text-sky-300 transition">&lt; Schedule / Tag</button>
                                 <button onclick="bujo.strikeInbox('${item.id}')" class="px-1.5 py-0.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-ink-muted transition">Strike</button>
                                 <button onclick="bujo.deleteInbox('${item.id}')" class="ml-auto px-1.5 py-0.5 rounded text-stone-400 hover:text-rose-600 transition">Del</button>
                             </div>
@@ -851,7 +1001,8 @@
                                 <input type="checkbox" ${wp.completed ? 'checked' : ''} onchange="bujo.toggleWeeklyPriority('${wp.id}')" class="mt-1 w-4 h-4 rounded accent-ink-volt cursor-pointer">
                                 <div class="flex-1 min-w-0">
                                     <h4 class="text-sm font-serif font-semibold leading-snug text-ink dark:text-[#f2efe9] ${wp.completed ? 'bujo-strike' : ''}">${escapeHtml(wp.title)}</h4>
-                                    <div class="flex items-center gap-2 mt-1 text-[10px]">
+                                    <div class="flex items-center flex-wrap gap-1.5 mt-1 text-[10px]">
+                                        ${renderProjectBadge(wp.projectId)}
                                         <span class="px-1.5 py-0.5 rounded bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-ink-muted">${escapeHtml(wp.category || 'General')}</span>
                                         <span class="text-ink-muted ml-auto">${pct}%</span>
                                     </div>
@@ -890,22 +1041,23 @@
             }
 
             function renderDaily() {
-                // Top 3
                 const top3Container = document.getElementById('dailyTop3List');
                 if (state.dailyTop3.length === 0) {
                     top3Container.innerHTML = `<p class="text-xs text-ink-muted py-2">Pick up to 3 non-negotiables for today.</p>`;
                 } else {
                     top3Container.innerHTML = state.dailyTop3.map((item, idx) => `
-                        <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder">
-                            <span class="w-5 h-5 rounded-full bg-ink-volt/15 text-ink-volt text-[10px] font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</span>
-                            <input type="checkbox" ${item.status === 'done' ? 'checked' : ''} onchange="bujo.toggleDailyTop3('${item.id}')" class="w-4 h-4 rounded accent-ink-volt cursor-pointer">
-                            <span class="text-sm flex-1 text-ink dark:text-[#f2efe9] ${item.status === 'done' ? 'bujo-strike' : ''}">${escapeHtml(item.text)}</span>
+                        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#faf8f5] dark:bg-[#1c1b1a] border border-paper-border dark:border-paper-darkBorder">
+                            <span class="mt-0.5 w-5 h-5 rounded-full bg-ink-volt/15 text-ink-volt text-[10px] font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                            <input type="checkbox" ${item.status === 'done' ? 'checked' : ''} onchange="bujo.toggleDailyTop3('${item.id}')" class="mt-0.5 w-4 h-4 rounded accent-ink-volt cursor-pointer">
+                            <div class="flex-1 min-w-0">
+                                <span class="block text-sm text-ink dark:text-[#f2efe9] ${item.status === 'done' ? 'bujo-strike' : ''}">${escapeHtml(item.text)}</span>
+                                ${item.projectId ? `<div class="mt-1">${renderProjectBadge(item.projectId)}</div>` : ''}
+                            </div>
                             <button onclick="bujo.deleteDailyTop3('${item.id}')" class="text-stone-400 hover:text-rose-500 text-xs">✕</button>
                         </div>
                     `).join('');
                 }
 
-                // Rapid Log
                 const logContainer = document.getElementById('dailyLogList');
                 if (state.dailyLog.length === 0) {
                     logContainer.innerHTML = `<p class="text-xs text-ink-muted py-2">No daily log entries yet.</p>`;
@@ -919,7 +1071,10 @@
                                 <button title="Cycle Signifier" onclick="bujo.cycleDailyLogSig('${entry.id}')" class="w-5 text-center font-bold text-sm ${entry.sig === '★' ? 'text-ink-volt' : (isDone ? 'text-emerald-700 dark:text-emerald-400' : 'text-ink-slate dark:text-sky-300')}">
                                     ${displaySig}
                                 </button>
-                                <span onclick="bujo.toggleDailyLogDone('${entry.id}')" class="flex-1 text-xs cursor-pointer text-ink dark:text-[#edeae4] ${isDone || isStrike ? 'bujo-strike' : ''}">${escapeHtml(entry.text)}</span>
+                                <div class="flex-1 min-w-0 flex items-center flex-wrap gap-1.5">
+                                    <span onclick="bujo.toggleDailyLogDone('${entry.id}')" class="text-xs cursor-pointer text-ink dark:text-[#edeae4] ${isDone || isStrike ? 'bujo-strike' : ''}">${escapeHtml(entry.text)}</span>
+                                    ${renderProjectBadge(entry.projectId)}
+                                </div>
                                 <button title="Move back to Inbox" onclick="bujo.returnDailyLogToInbox('${entry.id}')" class="opacity-0 group-hover:opacity-100 text-[10px] text-ink-muted hover:text-ink-volt transition px-1">&lt;</button>
                                 <button onclick="bujo.deleteDailyLog('${entry.id}')" class="opacity-0 group-hover:opacity-100 text-[10px] text-stone-400 hover:text-rose-500 transition px-1">✕</button>
                             </div>
@@ -935,6 +1090,7 @@
                 convertContext = { inboxId };
                 document.getElementById('convertTitleInput').value = item.text;
                 document.getElementById('convertCategorySelect').value = item.category || 'Personal';
+                document.getElementById('convertProjectSelect').value = item.projectId || '';
                 document.getElementById('convertDestSelect').value = 'weekly';
                 document.getElementById('convertStepsContainer').innerHTML = '';
                 document.getElementById('convertSubstepsSection').classList.remove('hidden');
@@ -962,7 +1118,7 @@
                 convertContext = null;
             }
 
-            // --- Migration Ritual Modal ---
+            // --- Archive Modal ---
             function renderArchive() {
                 const container = document.getElementById('archiveListContainer');
                 const items = state.archive || [];
@@ -976,6 +1132,7 @@
                             <p class="text-sm text-ink dark:text-[#f2efe9] leading-snug"><span class="text-emerald-700 dark:text-emerald-400 font-bold mr-1">×</span>${escapeHtml(item.text)}</p>
                             <div class="flex items-center flex-wrap gap-2 mt-1 text-[10px] text-ink-muted dark:text-[#a8a298]">
                                 <span class="px-1.5 py-0.5 rounded bg-white dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder">${escapeHtml(item.source)}</span>
+                                ${renderProjectBadge(item.projectId)}
                                 <span>Archived ${escapeHtml(formatShortDate(item.archivedAt))}</span>
                             </div>
                         </div>
@@ -991,28 +1148,28 @@
 
                 const doneInbox = state.inbox.filter(i => i.status === 'done');
                 doneInbox.forEach(i => {
-                    state.archive.unshift({ id: uid('ar'), text: i.text, source: 'Inbox', archivedAt: today });
+                    state.archive.unshift({ id: uid('ar'), text: i.text, source: 'Inbox', projectId: i.projectId || '', archivedAt: today });
                     count++;
                 });
                 state.inbox = state.inbox.filter(i => i.status !== 'done');
 
                 const doneWeekly = state.weeklyPriorities.filter(w => w.completed);
                 doneWeekly.forEach(w => {
-                    state.archive.unshift({ id: uid('ar'), text: w.title, source: 'Weekly Priority', archivedAt: today });
+                    state.archive.unshift({ id: uid('ar'), text: w.title, source: 'Weekly Priority', projectId: w.projectId || '', archivedAt: today });
                     count++;
                 });
                 state.weeklyPriorities = state.weeklyPriorities.filter(w => !w.completed);
 
                 const doneTop3 = state.dailyTop3.filter(d => d.status === 'done');
                 doneTop3.forEach(d => {
-                    state.archive.unshift({ id: uid('ar'), text: d.text, source: 'Daily Top 3', archivedAt: today });
+                    state.archive.unshift({ id: uid('ar'), text: d.text, source: 'Daily Top 3', projectId: d.projectId || '', archivedAt: today });
                     count++;
                 });
                 state.dailyTop3 = state.dailyTop3.filter(d => d.status !== 'done');
 
                 const doneLog = state.dailyLog.filter(l => l.status === 'done');
                 doneLog.forEach(l => {
-                    state.archive.unshift({ id: uid('ar'), text: l.text, source: 'Daily Log', archivedAt: today });
+                    state.archive.unshift({ id: uid('ar'), text: l.text, source: 'Daily Log', projectId: l.projectId || '', archivedAt: today });
                     count++;
                 });
                 state.dailyLog = state.dailyLog.filter(l => l.status !== 'done');
@@ -1026,6 +1183,7 @@
                 }
             }
 
+            // --- Migration Ritual Modal ---
             function openMigrationRitual(scope) {
                 const container = document.getElementById('migrateItemsContainer');
                 const title = document.getElementById('migrateModalTitle');
@@ -1081,6 +1239,24 @@
 
             // --- Public Actions ---
             window.bujo = {
+                toggleProjectFilter(id) {
+                    activeProjectFilter = activeProjectFilter === id ? 'all' : id;
+                    renderAll();
+                },
+                deleteProject(id) {
+                    const p = getProjectById(id);
+                    if (!p) return;
+                    openConfirm('Delete Project?', `Remove "${p.name}"? Linked tasks will stay in your journal without this project tag.`, () => {
+                        state.projects = state.projects.filter(x => x.id !== id);
+                        state.inbox.forEach(i => { if (i.projectId === id) i.projectId = ''; });
+                        state.weeklyPriorities.forEach(w => { if (w.projectId === id) w.projectId = ''; });
+                        state.dailyTop3.forEach(d => { if (d.projectId === id) d.projectId = ''; });
+                        state.dailyLog.forEach(l => { if (l.projectId === id) l.projectId = ''; });
+                        if (activeProjectFilter === id) activeProjectFilter = 'all';
+                        renderAll();
+                        showToast('Project removed', 'default');
+                    });
+                },
                 toggleInboxDone(id) {
                     const item = state.inbox.find(i => i.id === id);
                     if (!item) return;
@@ -1105,6 +1281,7 @@
                     if (!item) return;
                     scheduleTargetId = id;
                     document.getElementById('scheduleDateInput').value = item.dueDate || '';
+                    document.getElementById('scheduleProjectSelect').value = item.projectId || '';
                     document.getElementById('scheduleNoteInput').value = item.schedule || '';
                     const m = document.getElementById('scheduleModal');
                     m.classList.remove('hidden');
@@ -1137,7 +1314,7 @@
                     if (!wp) return;
                     const s = wp.subtasks.find(x => x.id === subId);
                     if (!s) return;
-                    state.dailyLog.unshift({ id: uid('dl'), sig: '•', text: s.text, status: s.done ? 'done' : 'open' });
+                    state.dailyLog.unshift({ id: uid('dl'), sig: '•', text: s.text, projectId: wp.projectId || '', status: s.done ? 'done' : 'open' });
                     renderAll();
                     showToast('Sent step to Today’s BuJo Log', 'volt');
                 },
@@ -1190,7 +1367,7 @@
                     const idx = state.dailyLog.findIndex(x => x.id === id);
                     if (idx === -1) return;
                     const [entry] = state.dailyLog.splice(idx, 1);
-                    state.inbox.unshift({ id: uid('in'), sig: entry.sig, status: 'open', text: entry.text, category: 'Personal', schedule: '' });
+                    state.inbox.unshift({ id: uid('in'), sig: entry.sig, status: 'open', text: entry.text, category: 'Personal', projectId: entry.projectId || '', schedule: '' });
                     renderAll();
                     showToast('Returned to Rapid Log Inbox (<)', 'slate');
                 },
@@ -1204,7 +1381,7 @@
                         if (idx === -1) return;
                         if (action === 'inbox') {
                             const [w] = state.weeklyPriorities.splice(idx, 1);
-                            state.inbox.unshift({ id: uid('in'), sig: '•', status: 'open', text: w.title, category: w.category || 'Personal', schedule: '' });
+                            state.inbox.unshift({ id: uid('in'), sig: '•', status: 'open', text: w.title, category: w.category || 'Personal', projectId: w.projectId || '', schedule: '' });
                         } else if (action === 'drop') {
                             state.weeklyPriorities.splice(idx, 1);
                         }
@@ -1216,7 +1393,7 @@
                         if (idx === -1) return;
                         if (action === 'inbox') {
                             const [item] = list.splice(idx, 1);
-                            state.inbox.unshift({ id: uid('in'), sig: item.sig || '•', status: 'open', text: item.text, category: item.category || 'Personal', schedule: '' });
+                            state.inbox.unshift({ id: uid('in'), sig: item.sig || '•', status: 'open', text: item.text, category: item.category || 'Personal', projectId: item.projectId || '', schedule: '' });
                         } else if (action === 'drop') {
                             list.splice(idx, 1);
                         }
@@ -1243,6 +1420,40 @@
                 state.settings.compassOpen = !state.settings.compassOpen;
                 applySettings();
                 saveState();
+            });
+
+            // Big Projects Form
+            document.getElementById('btnToggleNewProject').addEventListener('click', () => {
+                const form = document.getElementById('newProjectForm');
+                form.classList.toggle('hidden');
+                form.classList.toggle('flex');
+                if (!form.classList.contains('hidden')) {
+                    document.getElementById('newProjectName').focus();
+                }
+            });
+            document.getElementById('btnCancelProject').addEventListener('click', () => {
+                const form = document.getElementById('newProjectForm');
+                form.classList.add('hidden');
+                form.classList.remove('flex');
+                document.getElementById('newProjectName').value = '';
+                document.getElementById('newProjectNote').value = '';
+            });
+            function saveNewProject() {
+                const name = document.getElementById('newProjectName').value.trim();
+                if (!name) return;
+                const note = document.getElementById('newProjectNote').value.trim();
+                const color = document.getElementById('newProjectColor').value;
+                state.projects.push({ id: uid('prj'), name, note, color });
+                document.getElementById('newProjectName').value = '';
+                document.getElementById('newProjectNote').value = '';
+                document.getElementById('newProjectForm').classList.add('hidden');
+                document.getElementById('newProjectForm').classList.remove('flex');
+                renderAll();
+                showToast('Big Project added!', 'volt');
+            }
+            document.getElementById('btnSaveProject').addEventListener('click', saveNewProject);
+            document.getElementById('newProjectName').addEventListener('keydown', e => {
+                if (e.key === 'Enter') saveNewProject();
             });
 
             // Sync inline editorial inputs
@@ -1272,15 +1483,18 @@
             function addRapidLog() {
                 const input = document.getElementById('rapidLogInput');
                 const dateInput = document.getElementById('rapidLogDateInput');
+                const projSelect = document.getElementById('rapidLogProjectSelect');
                 const text = input.value.trim();
                 if (!text) return;
                 const dueDate = dateInput ? dateInput.value : '';
+                const projectId = projSelect ? projSelect.value : '';
                 state.inbox.unshift({
                     id: uid('in'),
                     sig: activeCaptureSig,
                     status: dueDate && dueDate > getTodayStr() ? 'scheduled' : 'open',
                     text,
                     category: '',
+                    projectId,
                     schedule: '',
                     dueDate
                 });
@@ -1306,11 +1520,21 @@
                 });
             });
 
+            document.getElementById('inboxProjectFilter').addEventListener('change', (e) => {
+                activeProjectFilter = e.target.value;
+                renderAll();
+            });
+            document.getElementById('btnClearProjectFilter').addEventListener('click', () => {
+                activeProjectFilter = 'all';
+                renderAll();
+            });
+
             // Quick Add Weekly Priority / Habit / Daily Top 3
             document.getElementById('btnAddWeeklyQuick').addEventListener('click', () => {
                 convertContext = { inboxId: null };
                 document.getElementById('convertTitleInput').value = '';
                 document.getElementById('convertDestSelect').value = 'weekly';
+                document.getElementById('convertProjectSelect').value = activeProjectFilter !== 'all' ? activeProjectFilter : '';
                 document.getElementById('convertStepsContainer').innerHTML = '';
                 document.getElementById('convertSubstepsSection').classList.remove('hidden');
                 const m = document.getElementById('convertModal');
@@ -1322,6 +1546,7 @@
                 convertContext = { inboxId: null };
                 document.getElementById('convertTitleInput').value = '';
                 document.getElementById('convertDestSelect').value = 'dailyTop3';
+                document.getElementById('convertProjectSelect').value = activeProjectFilter !== 'all' ? activeProjectFilter : '';
                 document.getElementById('convertSubstepsSection').classList.add('hidden');
                 const m = document.getElementById('convertModal');
                 m.classList.remove('hidden');
@@ -1368,7 +1593,7 @@
                 const text = input.value.trim();
                 if (!text) return;
                 const sig = document.getElementById('dailyLogSig').value;
-                state.dailyLog.unshift({ id: uid('dl'), sig, text, status: 'open' });
+                state.dailyLog.unshift({ id: uid('dl'), sig, text, projectId: activeProjectFilter !== 'all' ? activeProjectFilter : '', status: 'open' });
                 input.value = '';
                 renderAll();
             }
@@ -1397,18 +1622,19 @@
                 if (!title) return;
                 const dest = document.getElementById('convertDestSelect').value;
                 const category = document.getElementById('convertCategorySelect').value;
+                const projectId = document.getElementById('convertProjectSelect').value;
 
                 if (dest === 'weekly') {
                     const steps = Array.from(document.querySelectorAll('.convert-step-input'))
                         .map(el => el.value.trim()).filter(Boolean)
                         .map(text => ({ id: uid('ws'), text, done: false }));
-                    state.weeklyPriorities.unshift({ id: uid('wk'), title, category, completed: false, subtasks: steps });
+                    state.weeklyPriorities.unshift({ id: uid('wk'), title, category, projectId, completed: false, subtasks: steps });
                 } else if (dest === 'dailyTop3') {
-                    state.dailyTop3.push({ id: uid('dt'), text: title, category, status: 'open' });
+                    state.dailyTop3.push({ id: uid('dt'), text: title, category, projectId, status: 'open' });
                 } else if (dest === 'dailyLog') {
-                    state.dailyLog.unshift({ id: uid('dl'), sig: '•', text: title, status: 'open' });
+                    state.dailyLog.unshift({ id: uid('dl'), sig: '•', text: title, projectId, status: 'open' });
                 } else if (dest === 'inboxNote') {
-                    state.inbox.unshift({ id: uid('in'), sig: '–', status: 'open', text: title, category, schedule: '' });
+                    state.inbox.unshift({ id: uid('in'), sig: '–', status: 'open', text: title, category, projectId, schedule: '' });
                 }
 
                 if (convertContext?.inboxId && dest !== 'inboxNote') {
@@ -1421,7 +1647,7 @@
                 showToast('Migrated successfully (>)', 'volt');
             });
 
-            // Schedule Modal
+            // Schedule & Project Tag Modal
             document.getElementById('cancelScheduleModal').addEventListener('click', () => {
                 document.getElementById('scheduleModal').classList.add('hidden');
                 document.getElementById('scheduleModal').classList.remove('flex');
@@ -1432,6 +1658,7 @@
                     const item = state.inbox.find(i => i.id === scheduleTargetId);
                     if (item) {
                         item.dueDate = document.getElementById('scheduleDateInput').value || '';
+                        item.projectId = document.getElementById('scheduleProjectSelect').value || '';
                         item.schedule = document.getElementById('scheduleNoteInput').value.trim();
                         item.status = (item.schedule || (item.dueDate && item.dueDate > getTodayStr())) ? 'scheduled' : 'open';
                     }
@@ -1440,7 +1667,7 @@
                 document.getElementById('scheduleModal').classList.remove('flex');
                 scheduleTargetId = null;
                 renderAll();
-                showToast('Scheduled in Future Log (<)', 'slate');
+                showToast('Updated entry (<)', 'slate');
             });
 
             // Archive Log Modal
@@ -1512,6 +1739,7 @@
                             console.warn('Failed to remove localStorage key.', e);
                         }
                         state = JSON.parse(JSON.stringify(defaultState));
+                        activeProjectFilter = 'all';
                         applySettings();
                         hydrateFields();
                         renderAll();
@@ -1523,7 +1751,6 @@
             document.getElementById('headerExportBtn').addEventListener('click', exportBackup);
             document.getElementById('headerImportBtn').addEventListener('click', triggerImport);
             document.getElementById('headerClearBtn').addEventListener('click', handleClearAll);
-
             document.getElementById('btnExportData').addEventListener('click', exportBackup);
 
             document.getElementById('importFileInput').addEventListener('change', (e) => {
@@ -1534,7 +1761,10 @@
                     try {
                         const data = JSON.parse(ev.target.result);
                         if (data && Array.isArray(data.inbox) && Array.isArray(data.weeklyPriorities)) {
+                            if (!Array.isArray(data.archive)) data.archive = [];
+                            if (!Array.isArray(data.projects)) data.projects = [];
                             state = data;
+                            activeProjectFilter = 'all';
                             applySettings();
                             hydrateFields();
                             renderAll();
